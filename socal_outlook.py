@@ -42,8 +42,10 @@ def season_text(code, valid):
     return f"{first} {years[0]}–{last} {years[-1]}" if len(years) > 1 else f"{first}–{last} {years[0]}"
 
 
-SEASON_NAMES = {"OND": "Oct–Dec", "NDJ": "Nov–Jan", "DJF": "Dec–Feb", "JFM": "Jan–Mar", "FMA": "Feb–Apr",
-                "MAM": "Mar–May"}
+_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+# every CPC 3-month code, e.g. "AMJ" -> "Apr–Jun"
+SEASON_NAMES = {"".join(MONTHS[(i + k) % 12] for k in range(3)): f"{_ABBR[i]}–{_ABBR[(i + 2) % 12]}"
+                for i in range(12)}
 # fill colours by category and probability band (lower edge, %)
 SHADES = {
     ("prcp", "Above"): ["#cfe8d9", "#8fd0ad", "#4fae80", "#2b8a5c", "#16653f"],

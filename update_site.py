@@ -447,6 +447,14 @@ def main():
     args = ap.parse_args()
 
     failed = []
+    if args.refresh and not args.site_only:
+        # the yearly GODAS file grows each month; no figure script re-downloads it on its own,
+        # so fetch it once here, before any figure (or the Overview findings) reads it
+        import datetime
+        from enso_common import download_godas_year
+        today = datetime.date.today()
+        for year in ([today.year - 1] if today.month <= 2 else []) + [today.year]:   # Jan/Feb: last year's file is still filling
+            download_godas_year(year, refresh=True)
     for page in PAGES:
         if not figures_of(page):
             continue

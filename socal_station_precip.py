@@ -43,21 +43,27 @@ def main():
         tot = tot[(tot.index >= START) & (tot.index < args.season)]
         pct = 100 * tot / tot.loc[NORMAL[0]:NORMAL[1]].mean()
         cats = pd.Series({y: categorize(djf.get(y, np.nan)) for y in pct.index})
-        data[name] = (pct, cats, daily)
+        data[name] = (pct, cats, daily, tot.loc[NORMAL[0]:NORMAL[1]].mean())
 
     fig = plt.figure(figsize=(13, 10.6))
     top = fig.add_axes([0.07, 0.50, 0.90, 0.32])
-    pct, cats, daily = data["Los Angeles"]
+    pct, cats, daily, normal = data["Los Angeles"]
     top.bar(pct.index, pct.values, width=0.78, color=[cols.get(c, COLORS["neutral"]) for c in cats], lw=0)
     top.axhline(100, color=COLORS["text_2"], lw=1, ls=(0, (4, 3)))
     top.text(START - 0.6, 103, "normal", fontsize=10.5, color=COLORS["text_2"], va="bottom")
     for y in pct.index[cats.values == "Strong El Niño"]:
         top.annotate(f"{y - 1}/{y}", (y, pct[y]), xytext=(0, 4), textcoords="offset points",
                      ha="center", va="bottom", fontsize=10, color=COLORS["text"])
-    # this winter hasn't happened yet: a label, not a bar
-    top.text(args.season, 8, f"{args.season - 1}/{args.season}\n?", ha="center", va="bottom",
-             fontsize=10.5, fontweight="bold", color=COLORS["el_nino"])
-    top.set_xlim(START - 1, args.season + 4)        # room for the "2026/2027 ?" label
+    # the current season so far, as a share of a whole normal season (it is still under way)
+    so_far, last = season_so_far(daily, args.season)
+    if last is not None:
+        now_pct = 100 * so_far / normal
+        top.bar([args.season], [now_pct], width=0.78, facecolor="none", edgecolor=COLORS["el_nino"], hatch="////",
+                lw=1.2)
+        top.annotate(f"{args.season - 1}/{args.season}\nso far,\nto {last:%-d %b}", (args.season, now_pct),
+                     xytext=(9, 0), textcoords="offset points", ha="left", va="bottom", fontsize=10,
+                     fontweight="bold", color=COLORS["el_nino"])
+    top.set_xlim(START - 1, args.season + 4)        # room for the current-season label
     top.set_ylabel("Rain vs. normal (%)")
     top.yaxis.grid(True)
     top.set_axisbelow(True)
@@ -73,7 +79,7 @@ def main():
     short = {"La Niña": "La Niña", "Neutral": "Neutral", "Weak–moderate\nEl Niño": "Weak–mod.\nEl Niño",
              "Strong El Niño": "Strong\nEl Niño"}
     summary = []
-    for k, (name, (pct, cats, _)) in enumerate(data.items()):
+    for k, (name, (pct, cats, _, _)) in enumerate(data.items()):
         ax = fig.add_axes([0.07 + k * 0.232, 0.135, 0.20, 0.25])
         for j, (c, _, _) in enumerate(CATEGORIES):
             v = pct[cats == c].values

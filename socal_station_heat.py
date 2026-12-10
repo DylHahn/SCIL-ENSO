@@ -17,6 +17,7 @@ import argparse
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 from enso_common import FIG_DIR, COLORS, add_source, add_title, apply_style, save
@@ -25,6 +26,7 @@ from enso_socal import STATIONS, STATION_NOTES, load_station, winter_roni
 WARM_NIGHT_C = (65 - 32) / 1.8      # 65 °F
 HOT_DAY_C = (90 - 32) / 1.8         # 90 °F
 MONTHS = [6, 7, 8, 9]
+PRE_EL_NINO = "#e3a33b"                    # amber, so the summers before a strong El Niño stand apart from 2026
 
 
 def summer_counts(daily, start):
@@ -86,7 +88,7 @@ def main():
             series = nights if r == 0 else days
             ax = fig.add_axes([0.06 + k * 0.237, 0.50 - r * 0.38, 0.205, 0.28])
             colors = [COLORS["el_nino"] if y == args.year else
-                      (COLORS["el_nino_soft"] if y in strong_building else COLORS["neutral"]) for y in series.index]
+                      (PRE_EL_NINO if y in strong_building else COLORS["neutral"]) for y in series.index]
             ax.bar(series.index, series.values, width=0.85, color=colors, lw=0)
             shade_gaps(ax, series.index, args.start, args.year)
             roll = series.reindex(range(series.index.min(), series.index.max() + 1)).rolling(
@@ -118,9 +120,10 @@ def main():
                 ax.set_ylabel(label + "\nper summer (Jun–Sep)", fontsize=11)
 
     fig.legend(handles=[Patch(color=COLORS["el_nino"], label=f"Summer {args.year}"),
-                        Patch(color=COLORS["el_nino_soft"], label="Earlier summers preceding a strong El Niño winter"),
-                        Patch(color=COLORS["neutral"], label="Other summers")],
-               loc="lower left", bbox_to_anchor=(0.055, 0.845), ncol=3, fontsize=11.5, labelcolor=COLORS["text_2"])
+                        Patch(color=PRE_EL_NINO, label="Summers before a strong El Niño winter"),
+                        Patch(color=COLORS["neutral"], label="Other summers"),
+                        Line2D([], [], color=COLORS["text"], lw=1.6, alpha=0.8, label="10-year running mean")],
+               loc="lower left", bbox_to_anchor=(0.055, 0.845), ncol=4, fontsize=11.5, labelcolor=COLORS["text_2"])
 
     best = max(notes, key=lambda n: n[1] / max(n[4], 1))
     add_title(fig, f"Summer warm nights and hot days at Southern California stations, {args.start}–{args.year}",

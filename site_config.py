@@ -445,9 +445,9 @@ FIGURE_NOTES = {
             "is rising and blue while it is falling, with larger values for a faster rise. Dashed lines appear as the numbered equatorial Kelvin waves of Figure 2 reach "
             "95°W; a coastal peak soon after may be that wave arriving."),
     "anim_marine_heatwaves.py": dict(
-        takeaway="On 20 October 2026 the whole coastal ocean off Ecuador and Peru was in a marine heatwave, 70% of "
-                 "it Severe or Extreme, and half the coastal waters off Southern California and northern Baja were in "
-                 "a Strong or Severe heatwave.",
+        takeaway="Marine heatwaves spread along the coast as the El Niño grew: by early December 2026 the whole "
+                 "coastal ocean off Ecuador and Peru, and most of the waters off Southern California and northern "
+                 "Baja, were in a marine heatwave.",
         how="Colours show the category of marine heatwave on each day: the more times the water exceeds its usual "
             "range for that time of year, the higher the category. Light grey-blue is ocean with no heatwave. The "
             "charts on the right show how much of each coastal box (A and B on the map) was in each category as "
@@ -501,16 +501,34 @@ FIGURE_NOTES = {
                  "exceptional."),
     "socal_station_heat.py": dict(
         takeaway="Warm nights were far more frequent than usual in summer 2026 at every station, and Santa Barbara "
-                 "set a record."),
+                 "set a record.",
+        how="Top row: warm nights (low of 65 °F or more) each summer, June to September; bottom row: hot days (high of "
+            "90 °F or more). Each bar is one summer: red is 2026, amber marks the summers before a strong El Niño winter "
+            "and grey the others. The white line is a 10-year running mean, and the label gives 2026's count and its "
+            "rank. Grey shading marks years without data: the Inland Empire station did not report from 1971 to 2011."),
     "socal_precip_outlook.py": dict(
         takeaway="NOAA's outlook favours a wetter-than-normal winter in Southern California, most strongly from "
-                 "December onward."),
+                 "December to March, with the odds easing by spring.",
+        how="The map shows NOAA's chance of a wetter-than-normal season for the three months named above it; darker "
+            "green means higher odds, and “equal chances” means the outlook does not lean either way. The boxes below "
+            "give the chance for Los Angeles in each overlapping three-month season. An outlook gives odds, not a "
+            "guarantee: a 60% chance of a wetter season still leaves a 40% chance that it is not."),
     "socal_precip_el_nino_winters.py": dict(
         takeaway="Most strong El Niño winters, though not all, have been wetter than normal across Southern "
-                 "California."),
+                 "California.",
+        how="Top left: average November–March precipitation in the strong El Niño winters, as a percent of the 1991–2020 "
+            "normal; green is wetter than normal and brown drier. Top right: how many of those winters were wetter than "
+            "normal at each place. Bottom: the regional total for every winter since 1951, coloured by the El Niño or La "
+            "Niña conditions of that winter; the dashed line is normal and the strong El Niño winters are labelled."),
     "socal_station_precip.py": dict(
         takeaway="Strong El Niño seasons have usually been wet in Los Angeles and San Diego; the signal is weaker "
-                 "inland and farther north."),
+                 "inland and farther north.",
+        how="Top: each bar is one rainy season (October to September) in Los Angeles, as a percent of the 1991–2020 "
+            "normal; the dashed line is normal. Red bars are strong El Niño seasons, pink weak-to-moderate El Niño, grey "
+            "neutral and blue La Niña. The hatched bar on the right is the current season so far, compared with a whole "
+            "normal season, so it keeps growing until September. Bottom: each dot is one season at each station, grouped "
+            "by ENSO phase; the white line marks the middle (median) season, and the numbers below count how many "
+            "seasons in each group were wetter than normal."),
 }
 
 # Terms explained on hover (first use on each page) and listed on the Methods page.
