@@ -164,7 +164,7 @@ def main():
     add_source(fig, "Data: NOAA NCEI Blended Sea Winds v2, daily 10 m winds (0.25°, shown on a 2° grid), 5-day "
                "means; anomalies from the 1991–2020 monthly normal. Bursts: ≥ +5 m/s over ≥ 10° of longitude for "
                "≥ 3 days. Satellite record from 1987."
-               + ("\n*Days missing from NCEI's record (" + join_and(sorted({f"{d:%B %Y}" for d in filled[NOW]},
+               + ("\n*Days not available from NCEI (" + join_and(sorted({f"{d:%B %Y}" for d in filled[NOW]},
                   key=lambda m: pd.Timestamp(m))) + ") filled with CCMP v2.1 winds (Remote Sensing Systems, via "
                   "NOAA PIFSC), adjusted to NCEI over the surrounding 60 days." if n_filled else ""))
     save(fig, args.out,

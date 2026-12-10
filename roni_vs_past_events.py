@@ -13,6 +13,7 @@ import argparse
 
 import numpy as np
 import pandas as pd
+import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 from matplotlib.lines import Line2D
@@ -78,7 +79,8 @@ def main():
     season = season_words(roni.attrs["season"][now.index[-1]])
     ax.annotate(f"Latest ({season} {now.index[-1].year})\n{now.iloc[-1]:+.1f} °C",
                 (now.index[-1], now.iloc[-1]), xytext=(-14, 4), textcoords="offset points",
-                ha="right", va="bottom", fontsize=13, fontweight="bold", color=COLORS["text"])
+                ha="right", va="bottom", fontsize=13, fontweight="bold", color=COLORS["text"], zorder=6,
+                path_effects=[pe.withStroke(linewidth=4, foreground=COLORS["surface"])])
 
     peak = fc["p50"].idxmax()
     ax.annotate(f"NOAA forecast peak\n(median) {fc['p50'].max():+.1f} °C",
@@ -86,8 +88,8 @@ def main():
                 fontsize=12, color=COLORS["text"], va="center",
                 arrowprops=dict(arrowstyle="-", color=COLORS["text_2"], lw=1))
     ax.axhline(record_val, color=COLORS["text_2"], lw=1, ls=(0, (1, 2)))
-    ax.text(start + pd.Timedelta(days=10), record_val + 0.05,
-            f"Record peak since 1950: {record_val:+.1f} °C ({record_lbl})",
+    # short, at the far left, so it stays clear of the latest-value label near the right
+    ax.text(start + pd.Timedelta(days=10), record_val + 0.05, f"Record: {record_val:+.1f} °C ({record_lbl})",
             fontsize=11, color=COLORS["text_2"], va="bottom")
 
     ax.set_xlim(start, end)

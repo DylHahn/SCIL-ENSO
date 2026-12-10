@@ -146,10 +146,11 @@ def ccmp_u(month, refresh=False):
     path = WIND_DIR / f"ccmp_{month:%Y_%m}.nc"
     if refresh or not path.exists():
         end = month + pd.offsets.MonthEnd(0)
+        t1 = "last" if end >= pd.Timestamp.today().normalize() - pd.Timedelta(days=1) else f"{end:%Y-%m-%d}T18:00:00Z"
         tmp = path.with_suffix(".part")
         WIND_DIR.mkdir(parents=True, exist_ok=True)
         subprocess.run(["curl", "-sSL", "-f", "--retry", "4", "-m", "600", "-o", str(tmp),
-                        CCMP.format(t0=f"{month:%Y-%m-%d}", t1=f"{end:%Y-%m-%d}T18:00:00Z", la0=LAT[0], la1=LAT[1],
+                        CCMP.format(t0=f"{month:%Y-%m-%d}", t1=t1, la0=LAT[0], la1=LAT[1],
                                     lo0=LON[0], lo1=LON[1])], check=True)
         with xr.open_dataset(tmp) as ds:
             u = ds["uwnd"].load()
@@ -161,11 +162,13 @@ def ccmp_u(month, refresh=False):
     return xr.open_dataarray(path).load()
 
 
-def _fill_gaps(u, refresh=False):
-    """Fill days missing from `u` (time, lon) with offset-adjusted CCMP winds. Returns (filled, gap days)."""
+def _fill_gaps(u, refresh=False, until=None):
+    """Fill days missing from `u` (time, lon) with offset-adjusted CCMP winds, and, with `until`, extend
+    the record past NCEI's last day up to `until` (when NCEI is behind or unreachable).
+    Returns (filled, gap days)."""
     import xarray as xr
     t = pd.DatetimeIndex(u["time"].values)
-    gaps = pd.date_range(t[0], t[-1]).difference(t)
+    gaps = pd.date_range(t[0], max(t[-1], until) if until is not None else t[-1]).difference(t)
     gaps = gaps[gaps >= CCMP_FIRST]
     if not len(gaps):
         return u, gaps
@@ -189,6 +192,8 @@ def _fill_gaps(u, refresh=False):
             continue
         near = t[(t >= d - FILL_WINDOW) & (t <= d + FILL_WINDOW)]
         both = near[np.isin(near, c["time"].values)]
+        if len(both) < 20:                                  # far past NCEI's last day: use its last 60 days
+            both = t[np.isin(t, c["time"].values)][-60:]
         offset = (u.sel(time=both) - c.sel(time=both)).mean("time")
         fill.append(c.sel(time=[d]) + offset)
     if not fill:
@@ -214,11 +219,12 @@ def daily_anomaly(start, end, refresh=False, filled=False):
             if any((WIND_DIR / f"u10_{later:%Y_%m}{x}").exists() for later in months if later > m
                    for x in (".nc", "_partial.nc")):
                 raise
-            print(f"NOAA NCEI unreachable: winds shown to the end of {(m - pd.Timedelta(days=1)):%B %Y}",
+            print(f"NOAA NCEI unreachable from {m:%B %Y}: later days filled from CCMP where available",
                   flush=True)
             break
     u = xr.concat([p for p in parts if p is not None], "time").sel(time=slice(start, end))
-    u, days = _fill_gaps(u, refresh)
+    yesterday = pd.Timestamp.today().normalize() - pd.Timedelta(days=1)
+    u, days = _fill_gaps(u, refresh, until=min(pd.Timestamp(end), yesterday))
     clim = monthly_normal().values                        # (12, lon)
     mid = np.array([15, 45, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349], dtype=float)
     doy = pd.DatetimeIndex(u["time"].values).dayofyear.values.astype(float)

@@ -421,8 +421,9 @@ FIGURE_NOTES = {
             "precisely each speed is known. The grey band is the speed theory predicts for the fastest type of "
             "Kelvin wave; red and blue shading mark El Niño and La Niña."),
     "coastal_sea_level.py": dict(
-        takeaway="By August 2026 coastal sea level had risen about 25 cm in Ecuador and 14 cm at San Diego, but not "
-                 "yet in Oregon and Washington; in 1997 the northern coast rose from the middle of the year.",
+        takeaway="Coastal sea level rose first near the equator, in Ecuador and Costa Rica from mid-2026; by October the rise had "
+                 "reached San Diego and San Francisco, while Oregon and Washington stayed closer to normal. In 1997 the "
+                 "northern coast rose from the middle of the year.",
         how="Each row is one tide gauge, from Peru at the bottom to Washington at the top (numbered on the map); "
             "time runs from left to right. Red is higher sea level than normal. A rise that appears first in the "
             "lower rows and later in the upper rows is a wave travelling north along the coast. Grey rows had no "
@@ -435,8 +436,9 @@ FIGURE_NOTES = {
             "a streak slanting down to the right. The map colours each gauge by its sea level on the day shown; "
             "the numbers match the columns."),
     "coastal_kelvin_signal.py": dict(
-        takeaway="By late October 2026 the whole sea off Ecuador stood 30–40 cm above normal; off San Diego the rise "
-                 "was a band of high water hugging the coast, and off Washington sea level was close to normal.",
+        takeaway="Satellite sea level is now well above normal along the whole coast, highest off Ecuador and Costa Rica and "
+                 "lower toward Washington; off California the rise appears as a band of high water hugging the shore, "
+                 "the signature of a coastally trapped wave.",
         how="Choose a tide gauge with the buttons above the figure; they are numbered from south to north. The map "
             "shows satellite sea level height (SSH) around the gauge (white star) day by day: a coastal Kelvin wave "
             "appears as a band of red along the shore. Below, the SSH at the satellite points nearest the gauge out "
@@ -459,8 +461,8 @@ FIGURE_NOTES = {
             "is one El Niño at its peak: dots high and to the left warmed mostly in the east; dots below the dashed "
             "line warmed mostly in the central Pacific."),
     "warm_water_before_onset.py": dict(
-        takeaway="2026/2027 began with more warm water stored along the equator than most El Niños, and the store has "
-                 "kept growing since, to more than any past El Niño at the same stage.",
+        takeaway="2026/2027 began with more warm water stored along the equator than most El Niños; the store kept growing after "
+                 "onset to a peak above any past El Niño, and has since begun to drain, as it does once an event is under way.",
         how="Top: one bar per El Niño since 1980, showing how much more warm water than normal was stored in the "
             "six months before it began. Bottom: the same measure month by month, with every event lined up on the "
             "month it began (dashed line). Warm water normally drains away once an El Niño is under way."),
