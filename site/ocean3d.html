@@ -41,8 +41,8 @@
   // each isotherm in the colour the turbo scale gives that temperature (12–31 °C), as in the other figures
   const ISO_COLOR = {20: "#59fb73", 24: "#efcd3a", 26: "#fd8a26", 28: "#e14109", 29: "#c52603"};
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const HOME = {warm: {eye: {x: 0.3, y: -2.05, z: 1.15}}, layers: {eye: {x: 0.3, y: -2.35, z: 1.15}, center: {x: -0.12, y: 0, z: -0.04}},
-                hot: {eye: {x: 0.3, y: -2.35, z: 1.15}, center: {x: -0.12, y: 0, z: -0.04}}};
+  const HOME = {warm: {eye: {x: 0.3, y: -2.05, z: 1.15}}, layers: {eye: {x: 0.3, y: -2.6, z: 1.25}, center: {x: -0.04, y: 0, z: -0.04}},
+                hot: {eye: {x: 0.3, y: -2.6, z: 1.25}, center: {x: -0.04, y: 0, z: -0.04}}};
   // depth range shown and vertical stretch for each view (the hottest water lies in the top ~150 m)
   const ZBOX = {warm: [-240, 0.7], layers: [-240, 0.7], hot: [-240, 0.7]};
   // the layers of each view: key, label, starting opacity (0 hides a layer)
@@ -100,7 +100,7 @@
     return {paper_bgcolor: "rgba(0,0,0,0)", margin: {l: 0, r: 0, t: 0, b: 0}, uirevision: "keep", showlegend: false,
             font: {family: getComputedStyle(document.body).fontFamily, color: css("--text"), size: 13.5, weight: 600},
             hoverlabel: {font: {size: 14}},
-            scene: {xaxis: axis("Longitude", {tickvals: lonTicks, ticktext: lonTicks.map(lonText)}),
+            scene: {domain: {x: [0, 0.9], y: [0, 1]}, xaxis: axis("Longitude", {tickvals: lonTicks, ticktext: lonTicks.map(lonText)}),
                     yaxis: axis("Latitude", {tickvals: [-20, -10, 0, 10, 20], ticktext: ["20°S", "10°S", "0°", "10°N", "20°N"],
                                              ...(view === "warm" ? {} : {range: [-0.6, NORTH_MAX]})}),
                     zaxis: axis("Depth (m)", {range: [ZBOX[view][0], 5], tickvals: [0, -50, -100, -150, -200],
@@ -116,7 +116,7 @@
             showscale: coloured, opacity: op, visible: op > 0,
             text: hoverText(sst, v => `Depth <b>5 m</b> (near the surface)<br>Temperature <b>${v.toFixed(1)} °C</b>`),
             hovertemplate: "%{text}<extra></extra>", lighting: {ambient: 1, diffuse: 0, specular: 0},
-            colorbar: {title: {text: "Surface (°C)", side: "right"}, x: 1.0, len: 0.38, thickness: 12, y: 0.8,
+            colorbar: {title: {text: "Surface (°C)", side: "right"}, x: 0.915, xanchor: "left", len: 0.38, thickness: 12, y: 0.8,
                        tickfont: {color: css("--text"), size: 13, weight: 600}}};
   }
 
@@ -139,7 +139,7 @@
             lightposition: {x: 1e5, y: -1e5, z: 2e5},
             text: hoverText(d, v => `Depth <b>${v.toFixed(0)} m</b><br>Temperature <b>${t} °C</b> (this sheet)`),
             hovertemplate: "%{text}<extra></extra>",
-            colorbar: {title: {text: "Depth of 20 °C (m)", side: "right"}, x: 1.0, len: 0.55, thickness: 12, y: 0.32,
+            colorbar: {title: {text: "Depth of 20 °C (m)", side: "right"}, x: 0.915, xanchor: "left", len: 0.55, thickness: 12, y: 0.32,
                        tickfont: {color: css("--text"), size: 13, weight: 600}}};
   }
 
@@ -169,7 +169,7 @@
             cmin: hot ? HOT_RANGE[0] : T_RANGE[0], cmax: hot ? HOT_RANGE[1] : T_RANGE[1],
             showscale: true, opacity: 1, lighting: {ambient: 1, diffuse: 0, specular: 0}, text,
             hovertemplate: "%{text}<extra></extra>",
-            colorbar: {title: {text: "Temperature (°C)", side: "right"}, x: 1.0, len: 0.7, thickness: 12, y: 0.5,
+            colorbar: {title: {text: "Temperature (°C)", side: "right"}, x: 0.915, xanchor: "left", len: 0.7, thickness: 12, y: 0.5,
                        tickvals: hot ? [20, 22, 24, 26, 28, 29, 30, 31] : undefined,
                        tickfont: {color: css("--text"), size: 13, weight: 600}}};
   }
