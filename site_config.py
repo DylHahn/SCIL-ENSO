@@ -116,8 +116,9 @@ PAGES = [
             ('interactive_3d_data.py', False, 'Interactive 3D: warm layer, temperature layers and hottest water',
              "Rotate and zoom a 3D model of the tropical Pacific for 2026/2027, 2023/2024, 2015/2016, 1997/1998, 1982/1983 "
              "or the 1991–2020 normal, month by month. Warm layer: the sea surface above the base of the warm "
-             "layer (20 °C). Temperature layers: the depths of the 20, 24, 26 and 28 °C isotherms. Hottest "
-             "water: the volume of water above 28 and 29 °C."),
+             "layer (20 °C). Temperature layers: the ocean cut open along the equator, showing temperature to 205 m "
+             "with the 20, 24, 26 and 28 °C isotherms. Hottest water: the volume of water above 28 and 29 °C, with "
+             "its normal extent along the equator for comparison."),
             ("section", 'Warm water building up',
              "How much warm water is stored in the equatorial Pacific, and how much of it is the hottest "
              "water, above 28 °C."),
@@ -382,8 +383,8 @@ FIGURE_NOTES = {
             "America at the right. The coloured lower surface is the base of the warm layer: red where it lies deep, "
             "blue where it is close to the surface. The thin top sheet is the sea surface temperature."),
     "interactive_3d_data.py": dict(
-        takeaway="Switch to Hottest water and compare 2026/2027 with Normal: the body of water above 28 °C is far larger "
-                 "in 2026/2027 and reaches much farther east.",
+        takeaway="Switch to Hottest water: in 2026/2027 the water above 28 °C reaches much deeper and much farther east "
+                 "along the equator than normal (dashed line).",
         how="Load the view, then drag to rotate and use + and − to zoom; the angle you choose is kept while the "
             "months play. Choose a view and a year above the model, and use the slider or play button to move "
             "through the months. The opacity sliders below fade or hide each layer, so you can look inside."),

@@ -6,7 +6,8 @@ For 2026/2027, 2023/2024, the past very strong El Niños (2015/2016, 1997/1998, 
 normal, monthly from January of each event's first year to December of the next (the current event to
 the latest GODAS month):
 near-surface (5 m) temperature over 20°S–20°N, 130°E–80°W and the depth of the 20 °C isotherm
-beneath it (the base of the warm upper layer), at 1° latitude × 2° longitude.
+beneath it (the base of the warm upper layer), at 1° latitude × 2° longitude, the depth of the 24, 26, 28
+and 29 °C isotherms, and the temperature section along the equator (2°S–2°N mean) from 5 to 205 m.
 All values come from NCEP GODAS (public NOAA data).
 
     python interactive_3d_data.py --out figures_public/el-nino/ocean3d.json
@@ -78,11 +79,14 @@ def main():
     out = dict(updated=f"{dt.date.today():%B %-d, %Y}", now=NOW,
                months=[[dy, mo] for dy, mo in offsets],          # [year offset from onset year, calendar month]
                lat=np.round(lat[li], 2).tolist(), lon=np.round(lon[lo], 1).tolist(),
-               cases=[], scale=dict(sst=10, depth=1), isotherms=ISOTHERMS, missing=-9999)
+               depths=[float(d) for d in depths],
+               cases=[], scale=dict(sst=10, depth=1, eq=10), isotherms=ISOTHERMS, missing=-9999)
     from anim_warm_layers import volumes
     for name, temps in data:
         sst = for_display(temps[:, 0])[:, li, lo]                        # 5 m temperature, °C
         case = dict(name=name, sst=to_int(sst, 10))
+        with np.errstate(invalid="ignore"):                              # equatorial section, (time, depth, lon)
+            case["eq"] = to_int(np.nanmean(temps[:, :, eq, :], axis=2)[:, :, lo], 10)
         for th in ISOTHERMS:                                             # depth of each isotherm, m
             case[f"d{th}"] = to_int(for_display(d20(temps, depths, th))[:, li, lo], 1)
         v = volumes(temps, lat, lon, depths)                             # (time, layer) over 5°S–5°N

@@ -271,7 +271,7 @@
   <p class="kicker">Southern California Heat and Coast</p>
   <h1>Southern California heat and coast</h1>
   <p class="lede">How the summer of 2026 compared with past summers in Southern California, at weather stations and in the coastal ocean, where marine heatwaves have spread from Peru to California, and how high the tides are running along the San Diego coast.</p>
-  <p class="meta">Updated December 10, 2026. Data: NOAA observations, reanalysis and official forecasts. Select a figure to view it at full resolution.</p>
+  <p class="meta">Updated December 11, 2026. Data: NOAA observations, reanalysis and official forecasts. Select a figure to view it at full resolution.</p>
 </header>
 
 
@@ -369,7 +369,7 @@ document.querySelectorAll(".player .play").forEach(btn => {
 // Site search: every figure on every tab, and the glossary, from search-index.json (built by update_site.py)
 (() => {
   const input = document.getElementById("site-search"), box = document.getElementById("search-results");
-  const up = "../", src = up + "search-index.json?v=20261210";
+  const up = "../", src = up + "search-index.json?v=20261211";
   let index = null, sel = -1;
   const fold = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const load = () => index ? Promise.resolve(index) : fetch(src).then(r => r.json()).then(d => {
