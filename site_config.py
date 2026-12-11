@@ -394,7 +394,9 @@ FIGURE_NOTES = {
             "isotherm). Dark red means warm water extends deep; blue means the warm layer is thin. Watch the band "
             "between the dashed lines: during El Niño the red area spreads east along the equator."),
     "roni_vs_past_events.py": dict(
-        takeaway="NOAA's official outlook places the peak of this event above the strongest El Niño since 1950."),
+        takeaway="NOAA's December outlook puts the middle estimate of this event's peak about level with 1997/1998 and "
+                 "2015/2016 and just below 1982/1983, the strongest El Niño since 1950; its range includes both a "
+                 "weaker peak and a new record."),
     "forecast_verification.py": dict(
         takeaway="NOAA's confidence in a very strong peak has risen with every forecast issued since April 2026."),
     "surface_comparison.py": dict(
@@ -509,7 +511,7 @@ FIGURE_NOTES = {
         how="The map shows the four standard boxes along the equator, from Niño 4 in the west to Niño 1+2 off South "
             "America. Each chart plots how much warmer than normal one box has been, month by month."),
     "event_ranking.py": dict(
-        takeaway="If NOAA's median forecast is realised, 2026/2027 would rank first by peak strength among El Niño "
+        takeaway="If NOAA's median forecast is realised, 2026/2027 would rank second by peak strength among El Niño "
                  "events since 1950."),
     "global_temperature.py": dict(
         takeaway="Many of the record-warm years since 1950 coincided with El Niño, which temporarily adds to the "

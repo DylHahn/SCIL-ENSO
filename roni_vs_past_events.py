@@ -115,7 +115,9 @@ def main():
     save(fig, args.out,
          alt=f"Line chart of El Niño strength from January {y0} to June {y0 + 1}. {y0} rose from "
              f"{now.iloc[0]:+.1f} °C in January to {now.iloc[-1]:+.1f} °C now; NOAA's forecast peaks near "
-             f"{fc['p50'].max():+.1f} °C, above the record of {record_val:+.1f} °C set in {record_lbl}.")
+             f"{fc['p50'].max():+.2f} °C, "
+             + ("above" if fc['p50'].max() > record_val else "below" if fc['p50'].max() < record_val else "equal to")
+             + f" the record of {record_val:+.1f} °C set in {record_lbl}.")
 
 
 if __name__ == "__main__":
