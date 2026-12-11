@@ -411,10 +411,10 @@
   {
    "script": "socal_station_heat.py",
    "title": "Warm nights and hot days by station",
-   "tab": "Heat",
+   "tab": "Heat & Coast",
    "page": "https://dylhahn.github.io/SCIL-ENSO/socal/",
    "caption": "Station counts of warm nights (≥ 65 °F) and hot days (≥ 90 °F) each summer since 1950 at Los Angeles, San Diego, the Inland Empire and Santa Barbara.",
-   "takeaway": "Warm nights were far more frequent than usual in summer 2026 at every station, and Santa Barbara set a record.",
+   "takeaway": "Warm nights were far more frequent than usual in summer 2026 at every station, and Santa Barbara had its most warm nights in 70 summers of record.",
    "how_to_read": "Top row: warm nights (low of 65 °F or more) each summer, June to September; bottom row: hot days (high of 90 °F or more). Each bar is one summer: red is 2026, amber marks the summers before a strong El Niño winter and grey the others. The white line is a 10-year running mean, and the label gives 2026's count and its rank. Grey shading marks years without data: the Inland Empire station did not report from 1971 to 2011.",
    "relation": "Warm coastal water keeps nights warmer near the coast, and El Niño years can bring warm water to Southern California; the station records show how this summer compares with past El Niño and other years.",
    "data": "NOAA NCEI GHCN-Daily station records (Los Angeles, San Diego, Inland Empire, Santa Barbara), June–September; El Niño strength from NOAA CPC RONI.",
@@ -427,10 +427,10 @@
   {
    "script": "socal_marine_heat.py",
    "title": "Marine heat in the Southern California Bight",
-   "tab": "Heat",
+   "tab": "Heat & Coast",
    "page": "https://dylhahn.github.io/SCIL-ENSO/socal/",
    "caption": "Daily sea surface temperature and marine heatwave days in the Southern California Bight since 1982 (NOAA OISST), with 2026 compared with 1997 and 2015.",
-   "takeaway": "Coastal waters off Southern California have had more marine heatwave days in 2026 than in any previous year by the same date.",
+   "takeaway": "Coastal waters off Southern California have had more marine heatwave days in 2026 than in any year since 1982 by the same date.",
    "how_to_read": "A marine heatwave day is part of a spell of at least five days when the water is warmer than 90% of past values for that time of year. Each year is compared through the same calendar date.",
    "relation": "El Niño can warm the waters off California, through ocean waves travelling up the coast and changes in the winds. Marine heatwaves affect fisheries, kelp forests and coastal temperatures.",
    "data": "NOAA OISST v2.1 daily sea surface temperature (0.25°), via NOAA CoastWatch ERDDAP, averaged over the Southern California Bight; marine heatwaves after Hobday et al. (2016).",
@@ -443,7 +443,7 @@
   {
    "script": "anim_marine_heatwaves.py",
    "title": "Animation: marine heatwaves from California to Peru",
-   "tab": "Heat",
+   "tab": "Heat & Coast",
    "page": "https://dylhahn.github.io/SCIL-ENSO/socal/",
    "caption": "Daily marine heatwave category (I Moderate to IV Extreme) across the eastern Pacific from 25°S to 45°N since January 2026 (NOAA OISST), with the share of the coastal waters off Southern California and off Ecuador and Peru in each category.",
    "takeaway": "Marine heatwaves spread along the coast as the El Niño grew: by early December 2026 the whole coastal ocean off Ecuador and Peru, and most of the waters off Southern California and northern Baja, were in a marine heatwave.",
@@ -455,6 +455,38 @@
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_marine_heatwaves.png",
     "default.mp4": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_marine_heatwaves.mp4"
+   }
+  },
+  {
+   "script": "socal_high_tides.py",
+   "title": "High tides and minor coastal flooding at San Diego",
+   "tab": "Heat & Coast",
+   "page": "https://dylhahn.github.io/SCIL-ENSO/socal/",
+   "caption": "Daily highest water at the NOAA San Diego tide gauge this season, predicted high tides for the coming weeks, and days at or above NOAA's minor flooding level each season since 1950.",
+   "takeaway": "With sea level running well above the predicted tide, the San Diego gauge has already reached NOAA's minor flooding level on more days this season than in any full season in its record since 1950. The number has also grown over the decades as sea level has risen, so El Niño is not the only cause.",
+   "how_to_read": "Top: the highest water of each day, in feet above the average daily high tide (MHHW). The grey line is the predicted astronomical tide; the red line is what was measured, and dots mark days at or above NOAA's minor flooding level (the white line), when low-lying streets and walkways near the bay can see water. The dashed line adds the past 30 days' extra height to the tide prediction for the coming weeks. It is not a forecast: storms, waves and changes in sea level are left out, and the extra height can fall or rise. Bottom: days at or above that level in each July–June season, coloured by the ENSO phase of the winter; crosses mark seasons with too little data. For flood warnings use the National Weather Service.",
+   "relation": "El Niño raises sea level along the California coast by warming the water and changing winds and currents. Higher sea level brings ordinary high tides closer to the levels at which low-lying areas flood.",
+   "data": "NOAA CO-OPS (Tides and Currents) San Diego tide gauge 9410170: verified hourly heights since 1950, preliminary 6-minute data for recent weeks, tide predictions and NOAA's minor flooding level; ENSO phase from NOAA CPC RONI (December–February).",
+   "description": "Two charts for the San Diego tide gauge. Top: the highest water level of each day since 1 October 2026 and predicted high tides to 29 January 2027, against NOAA's minor flooding level of 1.86 ft above MHHW; the water has run +1.24 ft above the predicted tide over the past 30 days, and with that extra height 12 of the next 50 days' high tides would reach the flooding level. Bottom: days at or above the flooding level in each July–June season since 1950/1951, coloured by ENSO phase; 31 so far in 2026/2027.",
+   "animated": false,
+   "files": {
+    "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/socal_high_tides.png"
+   }
+  },
+  {
+   "script": "socal_rain_so_far.py",
+   "title": "Rain so far this season",
+   "tab": "Rainfall",
+   "page": "https://dylhahn.github.io/SCIL-ENSO/socal-precip/",
+   "caption": "Rain since 1 October at Los Angeles and San Diego this season, against the 1991–2020 normal and the very strong El Niño winters of 1982/1983, 1997/1998 and 2015/2016.",
+   "takeaway": "The 2026/2027 season has started well above average in Los Angeles and San Diego. Early-season totals say little about the rest of the winter: most rain normally falls from January to March, and in 2015/2016 San Diego was well above average in early January yet ended the season below it.",
+   "how_to_read": "Each line adds up the rain since 1 October, day by day; a steep step is a single storm. The red line is this season so far, the coloured lines are the three very strong El Niño winters, the dashed line is the 1991–2020 average, and the grey band holds the middle half of the 1991–2020 seasons. The box gives this season's total and compares it with the average for the same date; early in the season a single storm can make that percentage very large.",
+   "relation": "During El Niño winters Southern California often, but not always, gets more rain than normal. Tracking rain since 1 October against past very strong El Niño winters shows how this season is actually going.",
+   "data": "NOAA NCEI GHCN-Daily station records, daily precipitation at Los Angeles (Downtown/USC) and San Diego (Lindbergh Field); normal = 1991–2020.",
+   "description": "Two charts of rain accumulated since 1 October at Los Angeles and San Diego, for this season, the 1982/1983, 1997/1998 and 2015/2016 El Niño winters and the 1991–2020 normal. Los Angeles: 7.11 inches from 1 October to 6 December, against a 1991–2020 average of 1.65 inches by that date and 13.96 inches by 31 May; San Diego: 6.41 inches from 1 October to 6 December, against a 1991–2020 average of 1.60 inches by that date and 9.54 inches by 31 May.",
+   "animated": false,
+   "files": {
+    "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/socal_rain_so_far.png"
    }
   },
   {

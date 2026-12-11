@@ -209,11 +209,12 @@ PAGES = [
         data=['Relative Oceanic Niño Index (RONI) and outlook: NOAA Climate Prediction Center'],
     ),
     dict(
-        key="socal-heat", slug="socal", tab="Heat", group="Southern California",
-        title="Southern California Heat", kicker="Southern California Heat",
-        h1="Southern California heat",
+        key="socal-heat", slug="socal", tab="Heat & Coast", group="Southern California",
+        title="Southern California Heat and Coast", kicker="Southern California Heat and Coast",
+        h1="Southern California heat and coast",
         lede="How the summer of 2026 compared with past summers in Southern California, at weather stations and in "
-             "the coastal ocean, where marine heatwaves have spread from Peru to California.",
+             "the coastal ocean, where marine heatwaves have spread from Peru to California, and how high the tides "
+             "are running along the San Diego coast.",
         figures=[
             ('socal_station_heat.py', True, 'Warm nights and hot days by station',
              "Station counts of warm nights (≥ 65 °F) and hot days (≥ 90 °F) each summer since 1950 at Los "
@@ -225,6 +226,9 @@ PAGES = [
              "Daily marine heatwave category (I Moderate to IV Extreme) across the eastern Pacific from 25°S to "
              "45°N since January 2026 (NOAA OISST), with the share of the coastal waters off Southern California "
              "and off Ecuador and Peru in each category."),
+            ('socal_high_tides.py', True, 'High tides and minor coastal flooding at San Diego',
+             "Daily highest water at the NOAA San Diego tide gauge this season, predicted high tides for the "
+             "coming weeks, and days at or above NOAA's minor flooding level each season since 1950."),
         ],
         extra="""<section class="note">
   <h2>El Niño and wildfire</h2>
@@ -243,10 +247,13 @@ PAGES = [
       <a href="https://gacc.nifc.gov/oscc/predictive/outlooks/">Predictive Services, South Ops</a></li>
     <li>Active fires and evacuations: <a href="https://www.fire.ca.gov/incidents">CAL FIRE incidents</a></li>
     <li>Heat safety: <a href="https://www.weather.gov/safety/heat">National Weather Service</a></li>
+    <li>Coastal flood advisories: <a href="https://www.weather.gov/sgx/">NWS San Diego</a> ·
+      high-tide flooding outlooks: <a href="https://tidesandcurrents.noaa.gov/high-tide-flooding/">NOAA Tides and Currents</a></li>
   </ul>
 </section>""",
         data=["Daily station records (GHCN-Daily): NOAA NCEI",
               "Daily sea surface temperature (OISST v2.1): NOAA NCEI, via NOAA CoastWatch ERDDAP and NOAA PSL",
+              "Tide gauge water levels, predictions and flood levels: NOAA CO-OPS (Tides and Currents)",
               "Relative Oceanic Niño Index (RONI): NOAA Climate Prediction Center"],
     ),
     dict(
@@ -256,6 +263,9 @@ PAGES = [
         lede="NOAA's seasonal precipitation outlook for the coming winter, and the precipitation Southern "
              "California received during past strong El Niño winters, region-wide and at individual stations.",
         figures=[
+            ("socal_rain_so_far.py", True, "Rain so far this season",
+             "Rain since 1 October at Los Angeles and San Diego this season, against the 1991–2020 normal and the "
+             "very strong El Niño winters of 1982/1983, 1997/1998 and 2015/2016."),
             ("socal_precip_outlook.py", True, "NOAA seasonal precipitation outlook",
              "NOAA Climate Prediction Center probability of above-, near- or below-normal precipitation for "
              "Southern California, with season-by-season values for Los Angeles."),
@@ -495,7 +505,7 @@ FIGURE_NOTES = {
                  "century."),
     "socal_marine_heat.py": dict(
         takeaway="Coastal waters off Southern California have had more marine heatwave days in 2026 than in any "
-                 "previous year by the same date.",
+                 "year since 1982 by the same date.",
         how="A marine heatwave day is part of a spell of at least five days when the water is warmer than 90% of "
             "past values for that time of year. Each year is compared through the same calendar date."),
     "socal_summer_anomalies.py": dict(
@@ -503,11 +513,32 @@ FIGURE_NOTES = {
                  "exceptional."),
     "socal_station_heat.py": dict(
         takeaway="Warm nights were far more frequent than usual in summer 2026 at every station, and Santa Barbara "
-                 "set a record.",
+                 "had its most warm nights in 70 summers of record.",
         how="Top row: warm nights (low of 65 °F or more) each summer, June to September; bottom row: hot days (high of "
             "90 °F or more). Each bar is one summer: red is 2026, amber marks the summers before a strong El Niño winter "
             "and grey the others. The white line is a 10-year running mean, and the label gives 2026's count and its "
             "rank. Grey shading marks years without data: the Inland Empire station did not report from 1971 to 2011."),
+    "socal_rain_so_far.py": dict(
+        takeaway="The 2026/2027 season has started well above average in Los Angeles and San Diego. Early-season "
+                 "totals say little about the rest of the winter: most rain normally falls from January to March, and in "
+                 "2015/2016 San Diego was well above average in early January yet ended the season below it.",
+        how="Each line adds up the rain since 1 October, day by day; a steep step is a single storm. The red line is "
+            "this season so far, the coloured lines are the three very strong El Niño winters, the dashed line is "
+            "the 1991–2020 average, and the grey band holds the middle half of the 1991–2020 seasons. The box gives "
+            "this season's total and compares it with the average for the same date; early in the season a single "
+            "storm can make that percentage very large."),
+    "socal_high_tides.py": dict(
+        takeaway="With sea level running well above the predicted tide, the San Diego gauge has already reached "
+                 "NOAA's minor flooding level on more days this season than in any full season in its record since 1950. The "
+                 "number has also grown over the decades as sea level has risen, so El Niño is not the only cause.",
+        how="Top: the highest water of each day, in feet above the average daily high tide (MHHW). The grey line is "
+            "the predicted astronomical tide; the red line is what was measured, and dots mark days at or above "
+            "NOAA's minor flooding level (the white line), when low-lying streets and walkways near the bay can see "
+            "water. The dashed line adds the past 30 days' extra height to the tide prediction for the coming weeks. "
+            "It is not a forecast: storms, waves and changes in sea level are left out, and the extra height can "
+            "fall or rise. Bottom: days at or above that level in each July–June season, coloured by the ENSO phase "
+            "of the winter; crosses mark seasons with too little data. For flood warnings use the National Weather "
+            "Service."),
     "socal_precip_outlook.py": dict(
         takeaway="NOAA's outlook favours a wetter-than-normal winter in Southern California, most strongly from "
                  "December to March, with the odds easing by spring.",
@@ -788,6 +819,17 @@ FIGURE_INFO = {
         "During El Niño the Pacific jet stream tends to shift south in winter, steering more storms toward Southern "
         "California; NOAA's seasonal outlook reflects this.",
         "NOAA Climate Prediction Center official 3-month precipitation outlooks (GIS files)."),
+    "socal_rain_so_far.py": (
+        "During El Niño winters Southern California often, but not always, gets more rain than normal. Tracking rain "
+        "since 1 October against past very strong El Niño winters shows how this season is actually going.",
+        "NOAA NCEI GHCN-Daily station records, daily precipitation at Los Angeles (Downtown/USC) and San Diego "
+        "(Lindbergh Field); normal = 1991–2020."),
+    "socal_high_tides.py": (
+        "El Niño raises sea level along the California coast by warming the water and changing winds and currents. "
+        "Higher sea level brings ordinary high tides closer to the levels at which low-lying areas flood.",
+        "NOAA CO-OPS (Tides and Currents) San Diego tide gauge 9410170: verified hourly heights since 1950, "
+        "preliminary 6-minute data for recent weeks, tide predictions and NOAA's minor flooding level; ENSO phase "
+        "from NOAA CPC RONI (December–February)."),
     "socal_precip_el_nino_winters.py": (
         "This shows how often strong El Niño winters have actually brought more rain to Southern California, and that "
         "some, such as 2015/2016, did not.",
@@ -828,6 +870,7 @@ DATASET_RESOLUTION = {
     "tao": "TAO/TRITON buoys: 8 moorings on the equator, 10–15° of longitude apart, daily",
     "nclimgrid": "nClimGrid: about 5 km (1/24°) grid, monthly",
     "ghcn": "GHCN-Daily: individual stations, daily",
+    "coops": "NOAA tide gauge: one station (San Diego), hourly",
     "cpc_outlook": "NOAA CPC outlooks: 3-month seasons, issued monthly",
     "cpc_gis": "NOAA CPC outlook maps: 3-month seasons, mapped as probability categories",
 }
@@ -870,6 +913,8 @@ DATASETS = {
     "cpc_outlook": ("Seasonal outlooks (NOAA CPC)",
                     "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/seasonal.php"),
     "cpc_gis": ("Outlook GIS files (NOAA CPC)", "https://www.cpc.ncep.noaa.gov/products/GIS/GIS_DATA/"),
+    "coops": ("San Diego tide gauge 9410170 (NOAA CO-OPS Tides and Currents)",
+              "https://tidesandcurrents.noaa.gov/stationhome.html?id=9410170"),
 }
 GODAS_FIGS = ["anim_3d.py", "interactive_3d_data.py", "anim_warm_water.py", "anim_warm_layers.py",
               "hovmoller_upper_ocean.py"]
@@ -904,6 +949,8 @@ FIGURE_DATA = {
     "socal_precip_outlook.py": ["cpc_outlook", "cpc_gis"],
     "socal_precip_el_nino_winters.py": ["nclimgrid", "roni"],
     "socal_station_precip.py": ["ghcn", "roni"],
+    "socal_rain_so_far.py": ["ghcn"],
+    "socal_high_tides.py": ["coops", "roni"],
 }
 
 
