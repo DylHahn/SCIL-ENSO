@@ -48,6 +48,19 @@ def for_display(stack, coast=2, sigma=1.0):
     return out
 
 
+def smooth_section(sec, sigma=(0.8, 1.5)):
+    """Light NaN-aware Gaussian smoothing of (time, depth, lon) sections, in depth and longitude."""
+    from scipy.ndimage import gaussian_filter
+    out = np.empty_like(sec, dtype=float)
+    for t, a in enumerate(sec):
+        ok = np.isfinite(a)
+        num = gaussian_filter(np.where(ok, a, 0.0), sigma)
+        den = gaussian_filter(ok.astype(float), sigma)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            out[t] = np.where(ok, num / den, np.nan)
+    return out
+
+
 def cases(refresh=False):
     """[(name, temps[time, depth, lat, lon])...] plus months, lat, lon, depths and calendar offsets."""
     from enso_anim import EVENT_MONTHS, event_months, event_name
@@ -83,12 +96,14 @@ def main():
                cases=[], scale=dict(sst=10, depth=1, eq=10), isotherms=ISOTHERMS, missing=-9999)
     from anim_warm_layers import volumes
     for name, temps in data:
-        sst = for_display(temps[:, 0])[:, li, lo]                        # 5 m temperature, °C
+        sst = for_display(temps[:, 0], sigma=1.3)[:, li, lo]             # 5 m temperature, °C
         case = dict(name=name, sst=to_int(sst, 10))
         with np.errstate(invalid="ignore"):                              # equatorial section, (time, depth, lon)
-            case["eq"] = to_int(np.nanmean(temps[:, :, eq, :], axis=2)[:, :, lo], 10)
+            sec = np.nanmean(temps[:, :, eq, :], axis=2)
+        case["eq"] = to_int(smooth_section(sec)[:, :, lo], 10)
         for th in ISOTHERMS:                                             # depth of each isotherm, m
-            case[f"d{th}"] = to_int(for_display(d20(temps, depths, th))[:, li, lo], 1)
+            # smoothed more than the surface: these are drawn as 3D sheets, where grid-scale noise shows as creases
+            case[f"d{th}"] = to_int(for_display(d20(temps, depths, th), sigma=2.0)[:, li, lo], 1)
         v = volumes(temps, lat, lon, depths)                             # (time, layer) over 5°S–5°N
         case["v28"] = np.round(v[:, 3:].sum(axis=1), 1).tolist()
         case["v29"] = np.round(v[:, 4], 1).tolist()
