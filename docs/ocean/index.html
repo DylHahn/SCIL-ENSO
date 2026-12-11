@@ -283,7 +283,7 @@
 <h2 class="section">The warm layer in 3D</h2><p class="intro">Rotatable and animated 3D views of the upper ocean.</p>
 <figure id="g1"><h3 class="figheading">Figure 1. <span>The tropical Pacific in 3D: a normal year and 2026/2027</span></h3><p class="figsub">Lower surface: base of the warm layer (20 °C); upper surface: sea surface temperature. Depth exaggerated about 19,000 times.</p><p class="takeaway">In a normal year the warm layer is thin near South America; in 2026/2027 it has thickened there, so the cold water that normally cools the eastern Pacific stays far below the surface.</p><div class="player"><img src="img/01_anim_3d.png" data-anim="img/01_anim_3d.webp" alt="Rotating 3D animation of the tropical Pacific comparing a normal year with 2026 from January 2026 to October 2026. In October, the base of the warm layer on the equator east of 130°W lay at about 141 m in 2026, against 56 m normally." width="2495" height="1235" decoding="async"><button type="button" class="play"><span aria-hidden="true">▶</span> Play animation <span class="size">(2 MB)</span></button></div><figcaption><dl class="figinfo"><dt>What it shows</dt><dd>Rotating 3D view of the tropical Pacific in a normal year and in 2026/2027: the top surface is the temperature at 5 m and the lower surface the base of the warm layer (the <span class="term" tabindex="0" data-def="The depth at which the ocean is 20 °C, used to mark the base of the warm upper layer.">20 °C isotherm<span class="vh"> (The depth at which the ocean is 20 °C, used to mark the base of the warm upper layer.)</span></span>), from January 2026 to the latest month.</dd><dt>How it relates to El Niño</dt><dd>The <span class="term" tabindex="0" data-def="Steady easterly winds over the tropical Pacific that push warm surface water toward the west.">trade winds<span class="vh"> (Steady easterly winds over the tropical Pacific that push warm surface water toward the west.)</span></span> normally hold the warm layer deep in the west and shallow in the east. When the winds weaken during El Niño, the warm layer flattens, so cold water no longer reaches the surface near South America and the eastern Pacific warms from below.</dd><dt>Data</dt><dd>NCEP GODAS ocean reanalysis, monthly temperature in 10 m levels to 205 m, via NOAA PSL; normal = 1991–2020 mean temperature.</dd><dt>Resolution</dt><dd>NCEP GODAS: 1° longitude × ⅓° latitude near the equator, 10 m depth levels, monthly</dd><dt>Get the data</dt><dd><a href="https://psl.noaa.gov/data/gridded/data.godas.html" target="_blank" rel="noopener">NCEP GODAS ocean reanalysis (NOAA PSL)</a></dd><dt>Source and method</dt><dd class="figsource">Data: NCEP GODAS ocean reanalysis (NOAA), monthly, 15°S–15°N, sampled every ⅔° latitude × 2° longitude and lightly smoothed; coastal cells omitted; normal from the 1991–2020 mean temperature.</dd></dl><p class="figlinks"><a href="img/01_anim_3d.webp" target="_blank" rel="noopener">Open the animation in a new tab</a> · <a href="img/01_anim_3d.png" target="_blank" rel="noopener">still image of the final frame</a></p><p class="figlinks downloads"><b>Download:</b> <a href="../downloads/anim_3d.png" download>Figure (PNG)</a> · <a href="../downloads/anim_3d.mp4" download>Video (MP4) · 1 MB</a></p><details class="how"><summary>How to read this figure</summary><p>Each block is the tropical Pacific seen from the south-east, with Asia at the far left and South America at the right. The coloured lower surface is the base of the warm layer: red where it lies deep, blue where it is close to the surface. The thin top sheet is the sea surface temperature.</p></details></figcaption></figure>
 <figure id="g2" class="ocean3d" data-src="img/02_interactive_3d_data.json?v=20261211">
-  <p class="takeaway">Switch to Hottest water: in 2026/2027 the water above 28 °C reaches much deeper and much farther east along the equator than normal (dashed line).</p>
+  <p class="takeaway">Switch to Hottest water and compare 2026/2027 with Normal: the water above 28 °C reaches much deeper and much farther east along the equator.</p>
   <div class="o3-bar">
     <div class="o3-group o3-views" role="group" aria-label="View">
       <button type="button" data-view="warm" aria-pressed="true">Warm layer</button>
@@ -310,7 +310,7 @@
   </div>
   <div class="o3-opacity" hidden></div>
   <p class="o3-note"></p>
-  <figcaption><b class="figtitle">Figure 2. Interactive 3D: warm layer, temperature layers and hottest water</b><dl class="figinfo"><dt>What it shows</dt><dd>Rotate and zoom a 3D model of the tropical Pacific for 2026/2027, 2023/2024, 2015/2016, 1997/1998, 1982/1983 or the 1991–2020 normal, month by month. Warm layer: the sea surface above the base of the warm layer (20 °C). Temperature layers: the ocean cut open along the equator, showing temperature to 205 m with the 20, 24, 26 and 28 °C isotherms. Hottest water: the volume of water above 28 and 29 °C, with its normal extent along the equator for comparison.</dd><dt>How it relates to El Niño</dt><dd>El Niño is fuelled by heat stored in the upper ocean. Seeing the warm layer, its temperature layers and the volume of the hottest water in three dimensions shows where that heat is, and how much more there is than usual.</dd><dt>Data</dt><dd>NCEP GODAS ocean reanalysis, monthly temperature to 205 m, via NOAA PSL; volumes over 5°S–5°N, 120°E–80°W; normal = 1991–2020 mean temperature.</dd><dt>Resolution</dt><dd>NCEP GODAS: 1° longitude × ⅓° latitude near the equator, 10 m depth levels, monthly</dd><dt>Get the data</dt><dd><a href="https://psl.noaa.gov/data/gridded/data.godas.html" target="_blank" rel="noopener">NCEP GODAS ocean reanalysis (NOAA PSL)</a></dd></dl><p class="figlinks downloads"><b>Standalone:</b> <a href="../embed/interactive_3d.html" target="_blank" rel="noopener">Open as its own page (HTML)</a> · <a href="../embed/interactive_3d.json" download>Data (JSON)</a></p><details class="how"><summary>Embed this figure on another website</summary><p>Paste this code into the other page; the figure updates there whenever this site is updated.</p><pre><code>&lt;iframe src=&quot;https://dylhahn.github.io/SCIL-ENSO/embed/interactive_3d.html&quot; title=&quot;Interactive 3D: warm layer, temperature layers and hottest water&quot; width=&quot;100%&quot; height=&quot;900&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot; allowfullscreen&gt;&lt;/iframe&gt;</code></pre></details><details class="how"><summary>How to read this figure</summary><p>Load the view, then drag to rotate and use + and − to zoom; the angle you choose is kept while the months play. Choose a view and a year above the model, and use the slider or play button to move through the months. The opacity sliders below fade or hide each layer, so you can look inside.</p></details></figcaption>
+  <figcaption><b class="figtitle">Figure 2. Interactive 3D: warm layer, temperature layers and hottest water</b><dl class="figinfo"><dt>What it shows</dt><dd>Rotate and zoom a 3D model of the tropical Pacific for 2026/2027, 2023/2024, 2015/2016, 1997/1998, 1982/1983 or the 1991–2020 normal, month by month. Warm layer: the sea surface above the base of the warm layer (20 °C). Temperature layers: the ocean cut open along the equator, showing temperature to 205 m with the 20, 24, 26 and 28 °C isotherms. Hottest water: the same cutaway, showing the water above 28 and 29 °C.</dd><dt>How it relates to El Niño</dt><dd>El Niño is fuelled by heat stored in the upper ocean. Seeing the warm layer, its temperature layers and the volume of the hottest water in three dimensions shows where that heat is, and how much more there is than usual.</dd><dt>Data</dt><dd>NCEP GODAS ocean reanalysis, monthly temperature to 205 m, via NOAA PSL; volumes over 5°S–5°N, 120°E–80°W; normal = 1991–2020 mean temperature.</dd><dt>Resolution</dt><dd>NCEP GODAS: 1° longitude × ⅓° latitude near the equator, 10 m depth levels, monthly</dd><dt>Get the data</dt><dd><a href="https://psl.noaa.gov/data/gridded/data.godas.html" target="_blank" rel="noopener">NCEP GODAS ocean reanalysis (NOAA PSL)</a></dd></dl><p class="figlinks downloads"><b>Standalone:</b> <a href="../embed/interactive_3d.html" target="_blank" rel="noopener">Open as its own page (HTML)</a> · <a href="../embed/interactive_3d.json" download>Data (JSON)</a></p><details class="how"><summary>Embed this figure on another website</summary><p>Paste this code into the other page; the figure updates there whenever this site is updated.</p><pre><code>&lt;iframe src=&quot;https://dylhahn.github.io/SCIL-ENSO/embed/interactive_3d.html&quot; title=&quot;Interactive 3D: warm layer, temperature layers and hottest water&quot; width=&quot;100%&quot; height=&quot;900&quot; style=&quot;border:0&quot; loading=&quot;lazy&quot; allowfullscreen&gt;&lt;/iframe&gt;</code></pre></details><details class="how"><summary>How to read this figure</summary><p>Load the view, then drag to rotate and use + and − to zoom; the angle you choose is kept while the months play. Choose a view and a year above the model, and use the slider or play button to move through the months. The opacity sliders below fade or hide each layer, so you can look inside.</p></details></figcaption>
   <noscript><p>The 3D view needs JavaScript.</p></noscript>
 </figure>
 <script>
@@ -335,7 +335,7 @@
     layers: [["eq", "Equator cross-section", 1], ["d20", "20 °C sheet", 0.45], ["d24", "24 °C sheet", 0],
              ["d26", "26 °C sheet", 0], ["d28", "28 °C sheet", 0.45], ["sst", "Sea surface (north half)", 0.45]],
     hot: [["eq", "Equator cross-section", 1], ["d28", "28 °C sheet", 0.55], ["d29", "29 °C sheet", 0.6],
-          ["sst", "Sea surface (north half)", 0.45], ["n28", "Normal 28 °C line", 1]],
+          ["sst", "Sea surface (north half)", 0.45]],
   };
   // the layers view is cut open along the equator: sheets and surface are drawn for the northern half only
   const NORTH = 0, NORTH_MAX = 12;           // the cut-away views show the equator to 12°N (a straight back edge)
@@ -349,7 +349,7 @@
   const NOTES = {
     warm: "Top: temperature at 5 m (semi-transparent). Bottom: depth of the 20 °C isotherm, the base of the warm layer; red is deep (thick warm layer), blue shallow.",
     layers: "The ocean is cut open along the equator. The front face shows the temperature from the surface to 205 m, with lines where it crosses 28, 26, 24 and 20 °C; behind it, the northern half shows the sea surface and see-through sheets at the depth of 28 °C and 20 °C (turn on 24 and 26 °C below). Warm colours sloping deeper in the west and rising toward South America is the normal tilt; during El Niño the warm layer flattens and deepens in the east.",
-    hot: "The ocean is cut open along the equator. On the cut face, water warmer than 28 °C, warm enough to sustain heavy tropical rainfall, is coloured gold to deep red and cooler water grey; the white line marks 28 °C. Behind it, the gold and red sheets are the depths of 28 °C and 29 °C across the northern half. The dashed line is where 28 °C normally lies for the same month, so you can see how much deeper and farther east the warm water reaches.",
+    hot: "The ocean is cut open along the equator. On the cut face, water warmer than 28 °C, warm enough to sustain heavy tropical rainfall, is coloured gold to deep red and cooler water grey; the white line marks 28 °C. Behind it, the gold and red sheets are the depths of 28 °C and 29 °C across the northern half. Compare with the Normal button to see how much deeper and farther east the warm water reaches.",
   };
   const plot = root.querySelector(".o3-plot"), slider = root.querySelector(".o3-time input");
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -386,11 +386,13 @@
             hoverlabel: {font: {size: 14}},
             scene: {domain: {x: [0, 0.9], y: [0, 1]}, xaxis: axis("Longitude", {tickvals: lonTicks, ticktext: lonTicks.map(lonText)}),
                     yaxis: axis("Latitude", {tickvals: [-20, -10, 0, 10, 20], ticktext: ["20°S", "10°S", "0°", "10°N", "20°N"],
-                                             ...(view === "warm" ? {} : {range: [-0.6, NORTH_MAX]})}),
+                                             // cut-away views: Plotly can hide the far tick label behind the model,
+                                             // so latitude is labelled with annotations instead (latLabels)
+                                             ...(view === "warm" ? {} : {range: [-0.6, NORTH_MAX], showticklabels: false})}),
                     zaxis: axis("Depth (m)", {range: [ZBOX[view][0], 5], tickvals: [0, -50, -100, -150, -200],
                                               ticktext: ["0", "50", "100", "150", "200"]}),
                     aspectmode: "manual", aspectratio: {x: 3, y: view === "warm" ? 0.75 : 0.5, z: ZBOX[view][1]}, camera,
-                    annotations: view !== "warm" && D ? sectionLabels() : []}};
+                    annotations: view !== "warm" && D ? [...sectionLabels(), ...latLabels()] : []}};
   }
 
   function seaSurface(op, coloured) {
@@ -493,6 +495,13 @@
       hoverinfo: "skip"}));
   }
 
+  function latLabels() {
+    // latitude at the eastern end of the box, drawn on top of the model so neither label can be hidden
+    const east = D.lon.at(-1) + 1, font = {color: css("--text-2"), size: 13};
+    return [[NORTH, "0°"], [NORTH_MAX, `${NORTH_MAX}°N`]].map(([y, text]) =>
+      ({x: east, y, z: 0, text, showarrow: false, xanchor: "left", xshift: 6, font}));
+  }
+
   function sectionLabels() {
     // labels staggered along the section so close lines do not hide each other, each at the nearest
     // longitude where its line exists
@@ -503,25 +512,7 @@
       return j == null ? null : {x: D.lon[j], y: NORTH - 0.4, z: zs[j], text: `<b>${t} °C</b>`, showarrow: false,
         font: {color: "#ffffff", size: 13}, bgcolor: "rgba(0,0,0,0.55)", borderpad: 2};
     });
-    if (view === "hot" && ci !== D.cases.length - 1 && opacity.hot[4] > 0) {   // label the normal line
-      const {zs} = isoLines(D.cases.length - 1, [28])[0];
-      const j = zs.reduce((k, v, i) => v != null && (k < 0 || v < zs[k]) ? i : k, -1);  // its deepest point
-      if (j >= 0) labels.push({x: D.lon[j], y: NORTH - 0.5, z: zs[j], text: "<b>Normal 28 °C</b>", showarrow: false,
-        yshift: -12, font: {color: "#ffffff", size: 12}, bgcolor: "rgba(0,0,0,0.55)", borderpad: 2});
-    }
     return labels.filter(Boolean);
-  }
-
-  function normalEdge(op) {
-    // the normal lower edge of the water above 28 °C along the equator, dashed, just in front of the cut face
-    const {zs} = isoLines(D.cases.length - 1, [28])[0];
-    const show = op > 0 && ci !== D.cases.length - 1;
-    // where the normal surface is cooler than 28 °C the edge comes up to the surface; close it there
-    const last = zs.reduce((k, v, j) => v != null ? j : k, -1);
-    const z = zs.map((v, j) => v != null ? v : j === last + 1 ? 0 : null);
-    return {type: "scatter3d", mode: "lines", x: D.lon, y: D.lon.map(() => NORTH - 0.5), z: smoothLine(z),
-            line: {color: "#ffffff", width: 4, dash: "dash"}, opacity: op, visible: show, connectgaps: false,
-            hovertemplate: "<b>Normal lower edge of water above 28 °C</b><br>Depth %{z:.0f} m<extra></extra>"};
   }
 
   function traces() {
@@ -529,8 +520,7 @@
     if (view !== "warm") {
       // order matches VIEWS[view] so the opacity sliders find their trace; the isotherm lines come last
       return [section(), ...VIEWS[view].slice(1).map(([key], i) =>
-        key === "sst" ? northSurface(op[i + 1]) : key === "n28" ? normalEdge(op[i + 1])
-          : isothermSheet(key, op[i + 1], false)), ...sectionLines()];
+        key === "sst" ? northSurface(op[i + 1]) : isothermSheet(key, op[i + 1], false)), ...sectionLines()];
     }
     return VIEWS.warm.map(([key], i) => key === "sst" ? seaSurface(op[i], true) : isothermSheet(key, op[i], true));
   }
@@ -553,13 +543,12 @@
       sw.style.background = key === "sst" && view === "warm" ? "#8a8984"
         : view === "hot" && (key === "eq" || key === "sst") ? "linear-gradient(90deg,#3a3936,#fdac34,#d02f05)"
         : view === "warm" || key === "eq" || key === "sst" ? "linear-gradient(90deg,#466be3,#a4fc3c,#d02f05)"
-        : key === "n28" ? "#ffffff" : view === "hot" ? HOT_SHEET[t] : SHEET_COLOR[t];
+        : view === "hot" ? HOT_SHEET[t] : SHEET_COLOR[t];
       Object.assign(inp, {type: "range", min: 0, max: 1, step: 0.05, value: opacity[view][i]});
       inp.setAttribute("aria-label", `Opacity of ${label}`);
       inp.addEventListener("input", () => {
         opacity[view][i] = +inp.value;
-        const hideGhost = key === "n28" && ci === D.cases.length - 1;
-        Plotly.restyle(plot, {opacity: +inp.value, visible: +inp.value > 0 && !hideGhost}, [i]);
+        Plotly.restyle(plot, {opacity: +inp.value, visible: +inp.value > 0}, [i]);
       });
       lab.append(sw, document.createTextNode(label), inp);
       box.appendChild(lab);
