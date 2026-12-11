@@ -490,6 +490,23 @@
    }
   },
   {
+   "script": "anim_rain_race.py",
+   "title": "Animation: rain season race",
+   "tab": "Rainfall",
+   "page": "https://dylhahn.github.io/SCIL-ENSO/socal-precip/",
+   "caption": "Rain since 1 October at Los Angeles and San Diego drawn day by day to 31 May, for this season, the very strong El Niño winters of 1982/1983, 1997/1998 and 2015/2016, and the 1991–2020 normal.",
+   "takeaway": "In 1982/1983 and 1997/1998 most of the extra rain came from January to March, while 2015/2016 stayed close to or below normal. This season's early lead does not show which path it will take.",
+   "how_to_read": "The lines grow day by day from 1 October to 31 May. The red line is this season and stops at the latest data; the coloured lines are the three very strong El Niño winters, the dashed line is the 1991–2020 average and the grey band holds the middle half of the 1991–2020 seasons. The numbers at the end of each line give the total so far.",
+   "relation": "During El Niño winters Southern California often, but not always, gets more rain than normal. Racing this season against past very strong El Niño winters shows how much of their rain came late in the season.",
+   "data": "NOAA NCEI GHCN-Daily station records, daily precipitation at Los Angeles (Downtown/USC) and San Diego (Lindbergh Field); normal = 1991–2020.",
+   "description": "Animated charts of rain accumulated since 1 October at Los Angeles and San Diego, drawn day by day to 31 May, for this season, the 1982/1983, 1997/1998 and 2015/2016 El Niño winters and the 1991–2020 normal. Los Angeles: 7.11 inches by 6 December, against a 1991–2020 average of 1.65 inches by that date; 1982/1983 30.4 inches by 31 May, 1997/1998 30.5 inches by 31 May, 2015/2016 6.9 inches by 31 May; San Diego: 6.41 inches by 6 December, against a 1991–2020 average of 1.60 inches by that date; 1982/1983 17.9 inches by 31 May, 1997/1998 16.8 inches by 31 May, 2015/2016 7.9 inches by 31 May.",
+   "animated": true,
+   "files": {
+    "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_rain_race.png",
+    "default.mp4": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_rain_race.mp4"
+   }
+  },
+  {
    "script": "socal_precip_outlook.py",
    "title": "NOAA seasonal precipitation outlook",
    "tab": "Rainfall",
@@ -503,6 +520,40 @@
    "animated": false,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/socal_precip_outlook.png"
+   }
+  },
+  {
+   "script": "anim_tropical_rain.py",
+   "title": "Animation: where the tropical Pacific rains",
+   "tab": "Rainfall",
+   "page": "https://dylhahn.github.io/SCIL-ENSO/socal-precip/",
+   "caption": "30-day mean rain over the tropical Indian and Pacific Oceans since March 2026 (NOAA CPC CMORPH), against the same dates in 2015 and the 1991–2020 normal, with rain in the Niño 3.4 region.",
+   "takeaway": "In 2026 heavy rain has spread east into the central and eastern equatorial Pacific, where it is normally dry. In the 30 days to 9 December the Niño 3.4 region averaged about 10.6 mm of rain a day, against a normal of about 1.3 and about 6 at the same time in 2015.",
+   "how_to_read": "Darker blue means more rain, as a mean over the previous 30 days; the darkest grey is under 1 mm a day. The red box is the Niño 3.4 region, which is normally dry because the water beneath it is cool. Over warm water the air rises and forms rain clouds, so as El Niño warms the central and eastern Pacific the heavy rain follows it east. That shift moves the atmosphere's main source of heat and changes weather far away, including the North Pacific jet stream (next figure). The normal comes from a different, coarser NOAA dataset, so compare its patterns rather than exact values.",
+   "relation": "Rain in the tropics releases heat into the atmosphere. When El Niño moves the heavy rain east, it changes the atmosphere's circulation around the world, which is how El Niño affects weather in places such as California.",
+   "data": "NOAA CPC CMORPH satellite rain estimates (Climate Data Record for 2015, interim record for 2026, 0.25° daily, averaged to 1°), via NOAA NCEI and NOAA CPC; normal from GPCP v2.3 monthly 1991–2020 mean (2.5°), NOAA PSL.",
+   "description": "Animated maps of 30-day mean rain over the tropical Indian and Pacific Oceans from late March to 9 December 2026, for 2026, for the same dates in 2015 and for the 1991–2020 normal, with a chart of rain in the Niño 3.4 region. In the 30 days to 9 December 2026 the Niño 3.4 region averaged 10.6 mm per day, against 6.0 in 2015 and a normal of 1.3.",
+   "animated": true,
+   "files": {
+    "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_tropical_rain.png",
+    "default.mp4": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_tropical_rain.mp4"
+   }
+  },
+  {
+   "script": "anim_jet_stream.py",
+   "title": "Animation: the Pacific jet stream in El Niño winters",
+   "tab": "Rainfall",
+   "page": "https://dylhahn.github.io/SCIL-ENSO/socal-precip/",
+   "caption": "30-day mean wind speed about 12 km up over the North Pacific, October to March, for this winter, 1997/1998, 2015/2016 and the 1991–2020 normal, with the speed above Southern California.",
+   "takeaway": "In the strong El Niño winters of 1997/1998 and 2015/2016 the jet stream was stronger than normal and reached farther east toward California from January to March. So far this winter it is somewhat stronger than normal above Southern California, but the main El Niño effect is usually seen later in the winter.",
+   "how_to_read": "Brighter colours are faster winds about 12 km up, as a mean over the previous 30 days; the bright band is the jet stream, which steers winter storms. Normally the strongest winds sit near Japan and weaken well before reaching California. In strong El Niño winters the extra tropical rain (previous figure) often strengthens the jet and stretches it east, steering more storms toward Southern California. The box in each map gives the speed above Southern California (32–36°N, 120–115°W). This winter's panel holds at the latest data once the animation passes that date.",
+   "relation": "The Pacific jet stream steers winter storms. During strong El Niño winters it often strengthens and extends east toward California, which is the main reason Southern California tends to be wetter in those winters.",
+   "data": "Wind at 200 hPa: NCEP/NCAR Reanalysis 1 daily means (2.5°) for 1997/1998, 2015/2016 and the 1991–2020 monthly normal, NOAA PSL; NCEP GFS 00 UTC analyses (1°, interpolated to 2.5°) for the current winter, NOAA Open Data Dissemination. Over 1–17 March 2026, when both are available, the two agree to within about 1 m/s on average.",
+   "description": "Animated maps of 30-day mean wind speed about 12 km up over the North Pacific from late October to March, for 2026/2027 (to 9 December 2026), 1997/1998 (strong El Niño), 2015/2016 (strong El Niño) and the 1991–2020 normal. 2026/2027: 31 m/s above Southern California in the 30 days to 9 December; 1997/1998: 39 m/s above Southern California in the 30 days to 9 December; 2015/2016: 29 m/s above Southern California in the 30 days to 9 December; Normal: 24 m/s above Southern California in the 30 days to 9 December.",
+   "animated": true,
+   "files": {
+    "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_jet_stream.png",
+    "default.mp4": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_jet_stream.mp4"
    }
   },
   {

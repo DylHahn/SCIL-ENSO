@@ -260,15 +260,26 @@ PAGES = [
         key="socal-precip", slug="socal-precip", tab="Rainfall", group="Southern California",
         title="Southern California Precipitation", kicker="Southern California Precipitation",
         h1="Southern California precipitation and El Niño",
-        lede="NOAA's seasonal precipitation outlook for the coming winter, and the precipitation Southern "
-             "California received during past strong El Niño winters, region-wide and at individual stations.",
+        lede="Rain so far this season, NOAA's seasonal precipitation outlook for the coming winter, how El Niño "
+             "reaches Southern California through tropical rain and the Pacific jet stream, and the precipitation "
+             "Southern California received during past strong El Niño winters, region-wide and at individual "
+             "stations.",
         figures=[
             ("socal_rain_so_far.py", True, "Rain so far this season",
              "Rain since 1 October at Los Angeles and San Diego this season, against the 1991–2020 normal and the "
              "very strong El Niño winters of 1982/1983, 1997/1998 and 2015/2016."),
+            ("anim_rain_race.py", True, "Animation: rain season race",
+             "Rain since 1 October at Los Angeles and San Diego drawn day by day to 31 May, for this season, the "
+             "very strong El Niño winters of 1982/1983, 1997/1998 and 2015/2016, and the 1991–2020 normal."),
             ("socal_precip_outlook.py", True, "NOAA seasonal precipitation outlook",
              "NOAA Climate Prediction Center probability of above-, near- or below-normal precipitation for "
              "Southern California, with season-by-season values for Los Angeles."),
+            ("anim_tropical_rain.py", True, "Animation: where the tropical Pacific rains",
+             "30-day mean rain over the tropical Indian and Pacific Oceans since March 2026 (NOAA CPC CMORPH), "
+             "against the same dates in 2015 and the 1991–2020 normal, with rain in the Niño 3.4 region."),
+            ("anim_jet_stream.py", True, "Animation: the Pacific jet stream in El Niño winters",
+             "30-day mean wind speed about 12 km up over the North Pacific, October to March, for this winter, "
+             "1997/1998, 2015/2016 and the 1991–2020 normal, with the speed above Southern California."),
             ("socal_precip_el_nino_winters.py", True, "Precipitation in strong El Niño winters",
              "November–March precipitation across Southern California during the strong El Niño winters since "
              "1951 (NOAA nClimGrid, ~5 km), and the regional total for every winter."),
@@ -292,6 +303,9 @@ PAGES = [
   </ul>
 </section>""",
         data=["Gridded monthly precipitation (nClimGrid) and daily station records (GHCN-Daily): NOAA NCEI",
+              "Satellite rain estimates (CMORPH): NOAA CPC and NCEI; normal rain (GPCP v2.3): NOAA PSL",
+              "Upper-level winds: NCEP/NCAR Reanalysis 1 (NOAA PSL) and NCEP GFS analyses (NOAA Open Data "
+              "Dissemination)",
               "Official 3-month precipitation outlooks: NOAA Climate Prediction Center",
               "Relative Oceanic Niño Index (RONI): NOAA Climate Prediction Center"],
     ),
@@ -527,6 +541,34 @@ FIGURE_NOTES = {
             "the 1991–2020 average, and the grey band holds the middle half of the 1991–2020 seasons. The box gives "
             "this season's total and compares it with the average for the same date; early in the season a single "
             "storm can make that percentage very large."),
+    "anim_rain_race.py": dict(
+        takeaway="In 1982/1983 and 1997/1998 most of the extra rain came from January to March, while 2015/2016 "
+                 "stayed close to or below normal. This season's early lead does not show which path it will take.",
+        how="The lines grow day by day from 1 October to 31 May. The red line is this season and stops at the latest "
+            "data; the coloured lines are the three very strong El Niño winters, the dashed line is the 1991–2020 "
+            "average and the grey band holds the middle half of the 1991–2020 seasons. The numbers at the end of "
+            "each line give the total so far."),
+    "anim_tropical_rain.py": dict(
+        takeaway="In 2026 heavy rain has spread east into the central and eastern equatorial Pacific, where it is normally dry. "
+                 "In the 30 days to 9 December the Niño 3.4 region averaged about 10.6 mm of rain a day, against a "
+                 "normal of about 1.3 and about 6 at the same time in 2015.",
+        how="Darker blue means more rain, as a mean over the previous 30 days; the darkest grey is under 1 mm a day. "
+            "The red box is the Niño 3.4 region, which is normally dry because the water beneath it is cool. Over "
+            "warm water the air rises and forms rain clouds, so as El Niño warms the central and eastern Pacific "
+            "the heavy rain follows it east. That shift moves the atmosphere's main source of heat and changes "
+            "weather far away, including the North Pacific jet stream (next figure). The normal comes from a "
+            "different, coarser NOAA dataset, so compare its patterns rather than exact values."),
+    "anim_jet_stream.py": dict(
+        takeaway="In the strong El Niño winters of 1997/1998 and 2015/2016 the jet stream was stronger than normal "
+                 "and reached farther east toward California from January to March. So far this winter it is "
+                 "somewhat stronger than normal above Southern California, but the main El Niño effect is usually "
+                 "seen later in the winter.",
+        how="Brighter colours are faster winds about 12 km up, as a mean over the previous 30 days; the bright "
+            "band is the jet stream, which steers winter storms. Normally the strongest winds sit near Japan and "
+            "weaken well before reaching California. In strong El Niño winters the extra tropical rain (previous "
+            "figure) often strengthens the jet and stretches it east, steering more storms toward Southern "
+            "California. The box in each map gives the speed above Southern California (32–36°N, 120–115°W). "
+            "This winter's panel holds at the latest data once the animation passes that date."),
     "socal_high_tides.py": dict(
         takeaway="With sea level running well above the predicted tide, the San Diego gauge has already reached "
                  "NOAA's minor flooding level on more days this season than in any full season in its record since 1950. The "
@@ -824,6 +866,26 @@ FIGURE_INFO = {
         "since 1 October against past very strong El Niño winters shows how this season is actually going.",
         "NOAA NCEI GHCN-Daily station records, daily precipitation at Los Angeles (Downtown/USC) and San Diego "
         "(Lindbergh Field); normal = 1991–2020."),
+    "anim_rain_race.py": (
+        "During El Niño winters Southern California often, but not always, gets more rain than normal. Racing this "
+        "season against past very strong El Niño winters shows how much of their rain came late in the season.",
+        "NOAA NCEI GHCN-Daily station records, daily precipitation at Los Angeles (Downtown/USC) and San Diego "
+        "(Lindbergh Field); normal = 1991–2020."),
+    "anim_tropical_rain.py": (
+        "Rain in the tropics releases heat into the atmosphere. When El Niño moves the heavy rain east, it changes "
+        "the atmosphere's circulation around the world, which is how El Niño affects weather in places such as "
+        "California.",
+        "NOAA CPC CMORPH satellite rain estimates (Climate Data Record for 2015, interim record for 2026, 0.25° "
+        "daily, averaged to 1°), via NOAA NCEI and NOAA CPC; normal from GPCP v2.3 monthly 1991–2020 mean (2.5°), "
+        "NOAA PSL."),
+    "anim_jet_stream.py": (
+        "The Pacific jet stream steers winter storms. During strong El Niño winters it often strengthens and "
+        "extends east toward California, which is the main reason Southern California tends to be wetter in "
+        "those winters.",
+        "Wind at 200 hPa: NCEP/NCAR Reanalysis 1 daily means (2.5°) for 1997/1998, 2015/2016 and the 1991–2020 "
+        "monthly normal, NOAA PSL; NCEP GFS 00 UTC analyses (1°, interpolated to 2.5°) for the current winter, "
+        "NOAA Open Data Dissemination. Over 1–17 March 2026, when both are available, the two agree to within "
+        "about 1 m/s on average."),
     "socal_high_tides.py": (
         "El Niño raises sea level along the California coast by warming the water and changing winds and currents. "
         "Higher sea level brings ordinary high tides closer to the levels at which low-lying areas flood.",
@@ -871,6 +933,10 @@ DATASET_RESOLUTION = {
     "nclimgrid": "nClimGrid: about 5 km (1/24°) grid, monthly",
     "ghcn": "GHCN-Daily: individual stations, daily",
     "coops": "NOAA tide gauge: one station (San Diego), hourly",
+    "cmorph": "CMORPH: 0.25° grid, daily (averaged to 1° here)",
+    "gpcp": "GPCP v2.3: 2.5° grid, monthly 1991–2020 means",
+    "ncep_r1": "NCEP/NCAR Reanalysis 1: 2.5° grid, daily means",
+    "gfs": "GFS analysis: 1° grid, 00 UTC each day (interpolated to 2.5° here)",
     "cpc_outlook": "NOAA CPC outlooks: 3-month seasons, issued monthly",
     "cpc_gis": "NOAA CPC outlook maps: 3-month seasons, mapped as probability categories",
 }
@@ -915,6 +981,11 @@ DATASETS = {
     "cpc_gis": ("Outlook GIS files (NOAA CPC)", "https://www.cpc.ncep.noaa.gov/products/GIS/GIS_DATA/"),
     "coops": ("San Diego tide gauge 9410170 (NOAA CO-OPS Tides and Currents)",
               "https://tidesandcurrents.noaa.gov/stationhome.html?id=9410170"),
+    "cmorph": ("CMORPH daily rain estimates (NOAA NCEI)",
+               "https://www.ncei.noaa.gov/products/climate-data-records/precipitation-cmorph"),
+    "gpcp": ("GPCP v2.3 monthly precipitation (NOAA PSL)", "https://psl.noaa.gov/data/gridded/data.gpcp.html"),
+    "ncep_r1": ("NCEP/NCAR Reanalysis 1 (NOAA PSL)", "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html"),
+    "gfs": ("NCEP GFS analyses (NOAA Open Data Dissemination)", "https://registry.opendata.aws/noaa-gfs-bdp-pds/"),
 }
 GODAS_FIGS = ["anim_3d.py", "interactive_3d_data.py", "anim_warm_water.py", "anim_warm_layers.py",
               "hovmoller_upper_ocean.py"]
@@ -951,6 +1022,9 @@ FIGURE_DATA = {
     "socal_station_precip.py": ["ghcn", "roni"],
     "socal_rain_so_far.py": ["ghcn"],
     "socal_high_tides.py": ["coops", "roni"],
+    "anim_rain_race.py": ["ghcn"],
+    "anim_tropical_rain.py": ["cmorph", "gpcp"],
+    "anim_jet_stream.py": ["ncep_r1", "gfs"],
 }
 
 
