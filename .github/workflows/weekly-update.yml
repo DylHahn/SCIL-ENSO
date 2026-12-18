@@ -1,0 +1,94 @@
+# Weekly automatic update of the site, on GitHub's servers (no computer needs to be on):
+# re-download NOAA data, rebuild every figure and page, and publish to GitHub Pages.
+# Publishes only if every figure built. Hand-written takeaways and outlook wording in
+# site_config.py are NOT updated by this job.
+# Run it by hand: Actions tab > "Weekly site update" > Run workflow.
+name: Weekly site update
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"          # Mondays 14:00 UTC = 6 am Pacific standard time (7 am in summer)
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the result (unticked: build only, and attach the pages for checking)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write                 # push the rebuilt docs/
+  pages: write                    # ask GitHub Pages to rebuild
+
+concurrency:
+  group: site-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults:
+      run:
+        shell: bash -el {0}       # activates the conda environment
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python environment
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml
+          cache-environment: true
+
+      - name: Arial font (used by every figure)
+        run: |
+          echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ttf-mscorefonts-installer fontconfig >/dev/null
+          sudo fc-cache -f >/dev/null
+          rm -rf ~/.cache/matplotlib
+          python -c "from matplotlib.font_manager import findfont, FontProperties as F; p = findfont(F(family='Arial'), fallback_to_default=False); print(p)"
+
+      - name: Restore downloaded data from earlier runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data
+            ~/.local/share/cartopy
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      - name: GODAS depth files (built from NOAA's public yearly files)
+        run: python scripts/build_godas_depth_files.py
+
+      - name: Refresh data and rebuild the site
+        run: python update_site.py --refresh
+
+      - name: Save downloaded data for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data
+            ~/.local/share/cartopy
+          key: data-${{ github.run_id }}
+
+      - name: Publish
+        if: github.event_name == 'schedule' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add docs
+          if git diff --cached --quiet; then echo "Nothing new to publish."; exit 0; fi
+          git -c user.name=DylHahn -c user.email=156046128+DylHahn@users.noreply.github.com \
+            commit -qm "Weekly update $(date -u +%Y-%m-%d): refreshed NOAA data"
+          git pull -q --rebase origin main      # in case something was pushed during the build
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+
+      - name: Attach the built pages (build-only runs)
+        if: github.event_name == 'workflow_dispatch' && !inputs.publish
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs
+          path: docs
+          retention-days: 7

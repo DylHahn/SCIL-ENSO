@@ -1,15 +1,28 @@
-# Same packages as the existing "enso" conda env. To recreate it elsewhere:
-#   conda env create -f environment.yml
+# Python environment for building the site (same versions as the local "enso" conda env).
+# Used by .github/workflows/weekly-update.yml; locally: conda env create -f environment.yml
 name: enso
 channels:
   - conda-forge
 dependencies:
   - python=3.12
-  - numpy
-  - pandas
-  - matplotlib
-  - xarray
-  - netcdf4
-  - cartopy
-  - scipy
-  - pillow
+  - numpy=2.5.3
+  - pandas=3.0.5
+  - xarray=2026.7.0
+  - dask=2026.8.0
+  - netcdf4=1.7.4
+  - h5netcdf=1.8.1
+  - cftime=1.6.5
+  - bottleneck=1.6.0
+  - scipy=1.18.1
+  - matplotlib=3.11.1
+  - cartopy=0.25.0
+  - shapely=2.1.2
+  - pyproj=3.8.0
+  - pillow=12.3.0
+  - requests=2.34.2
+  - cfgrib=0.9.15.1
+  - eccodes=2.48.0
+  - python-eccodes
+  - pip
+  - pip:
+      - imageio-ffmpeg==0.7.0
