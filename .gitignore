@@ -8,3 +8,5 @@ __pycache__/
 # Clean exports for slides and papers (export_figures.py)
 figures_clean/
 .claude/
+# Weekly update log
+logs/
