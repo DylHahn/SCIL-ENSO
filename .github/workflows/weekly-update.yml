@@ -1,4 +1,4 @@
-# Weekly automatic update of the site, on GitHub's servers (no computer needs to be on):
+# Twice-weekly automatic update of the site, on GitHub's servers (no computer needs to be on):
 # re-download NOAA data, rebuild every figure and page, and publish to GitHub Pages.
 # Publishes only if every figure built. Hand-written takeaways and outlook wording in
 # site_config.py are NOT updated by this job.
@@ -7,7 +7,8 @@ name: Weekly site update
 
 on:
   schedule:
-    - cron: "0 14 * * 1"          # Mondays 14:00 UTC = 6 am Pacific standard time (7 am in summer)
+    - cron: "0 14 * * 1,4"        # Mondays and Thursdays 14:00 UTC = 6 am Pacific standard time (7 am in summer);
+                                  # twice a week also keeps the data cache from expiring (7 days unused)
   workflow_dispatch:
     inputs:
       publish:
@@ -18,6 +19,7 @@ on:
 permissions:
   contents: write                 # push the rebuilt docs/
   pages: write                    # ask GitHub Pages to rebuild
+  actions: write                  # delete old data caches
 
 concurrency:
   group: site-update
@@ -71,6 +73,17 @@ jobs:
             data
             ~/.local/share/cartopy
           key: data-${{ github.run_id }}
+
+      - name: Delete older data caches (keep only this run's)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          keys=$(gh cache list -R "${{ github.repository }}" --key data- --limit 100 --json key --jq '.[].key')
+          # only if this run's copy was saved, so there is always one copy left
+          echo "$keys" | grep -qx "data-${{ github.run_id }}" || { echo "This run's cache not saved; keeping the old ones."; exit 0; }
+          echo "$keys" | grep -vx "data-${{ github.run_id }}" | while read -r k; do
+            [ -n "$k" ] && gh cache delete "$k" -R "${{ github.repository }}"; done || true
 
       - name: Publish
         if: github.event_name == 'schedule' || inputs.publish
