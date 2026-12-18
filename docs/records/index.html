@@ -212,6 +212,17 @@
           white-space: nowrap; }
   .play:hover, .play:focus-visible { background: var(--accent); border-color: var(--accent); }
   .play .size { font-weight: 400; opacity: .8; font-size: 14px; }
+  .player video { display: block; width: 100%; height: auto; background: var(--bg); }
+  .vctl { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; color: var(--text-2);
+          font-variant-numeric: tabular-nums; }
+  .vctl button { font: inherit; font-size: 15px; line-height: 1; color: var(--text); background: transparent;
+                 border: 1px solid var(--line); border-radius: 999px; width: 34px; height: 30px; cursor: pointer;
+                 display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 0; }
+  .vctl button:hover, .vctl button:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .vctl button.vplay { width: 42px; }
+  .vctl input[type=range] { flex: 1; min-width: 60px; accent-color: var(--accent); }
+  .vctl .vcount { min-width: 9.5em; text-align: right; white-space: nowrap; }
+  @media (max-width: 560px) { .vctl .vcount { min-width: 0; font-size: 12px; } }
   /* interactive 3D view */
   .ocean3d { background: var(--surface); border-radius: 10px; padding: 18px 20px 16px; }
   .o3-bar { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 10px; }
@@ -271,7 +282,7 @@
   <p class="kicker">El Niño 2026/2027 · Records</p>
   <h1>Records: how the 2026/2027 El Niño ranks among every El Niño since 1950</h1>
   <p class="lede">Where this event ranks among every <span class="term" tabindex="0" data-def="A periodic warming of the central and eastern equatorial Pacific Ocean, with related changes in winds and rainfall, recurring every two to seven years.">El Niño<span class="vh"> (A periodic warming of the central and eastern equatorial Pacific Ocean, with related changes in winds and rainfall, recurring every two to seven years.)</span></span> since 1950 by peak strength, duration and accumulated intensity, completed with NOAA&#x27;s forecast for the months still to come.</p>
-  <p class="meta">Updated December 11, 2026. Data: NOAA observations, reanalysis and official forecasts. Select a figure to view it at full resolution.</p>
+  <p class="meta">Updated December 17, 2026. Data: NOAA observations, reanalysis and official forecasts. Select a figure to view it at full resolution.</p>
 </header>
 
 
@@ -314,28 +325,92 @@
   });
   addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
 })();
-// Version switches (e.g. cm | inches, or one tide gauge per button): swap the still and the animation, keeping play state
+// Animations: a still of the last frame until played, then the MP4 in a player that can pause and step one
+// animation frame at a time. data-frames lists the video frame (25 per second) where each animation frame starts.
+const FPS = 25;
+function framesOf(el) { return el.dataset.frames.split(",").map(Number); }
+// the whole file is loaded first, so that stepping to any frame works on every server and browser
+const blobCache = {};
+function loadVideo(video, url) {
+  blobCache[url] ??= fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+                               .then(b => URL.createObjectURL(b));
+  return blobCache[url].then(src => { video.src = src; }, () => { video.src = url; });
+}
+function startPlayer(box, autoplay = true, at = null) {
+  const img = box.querySelector("img"), fig = box.closest("figure");
+  const video = document.createElement("video");
+  Object.assign(video, {muted: true, loop: true, playsInline: true, preload: "auto", poster: img.src});
+  video.setAttribute("aria-label", img.alt);
+  video.width = img.width; video.height = img.height;
+  let starts = framesOf(box), cur = 0, raf = 0;
+  const bar = document.createElement("div");
+  bar.className = "vctl";
+  bar.innerHTML = '<button type="button" class="vfirst" title="First frame" aria-label="First frame">⏮</button>'
+    + '<button type="button" class="vback" title="Previous frame (←)" aria-label="Previous frame">◀︎</button>'
+    + '<button type="button" class="vplay" title="Play or pause (space)" aria-label="Pause">❚❚</button>'
+    + '<button type="button" class="vnext" title="Next frame (→)" aria-label="Next frame">▶︎</button>'
+    + '<button type="button" class="vlast" title="Last frame" aria-label="Last frame">⏭</button>'
+    + '<input type="range" min="1" value="1" aria-label="Frame">'
+    + '<span class="vcount" aria-live="off"></span>';
+  const [first, back, play, next, last, range, count] = bar.children;
+  const frameAt = t => { const v = Math.floor(t * FPS + 1e-6); let k = 0; while (k + 1 < starts.length && starts[k + 1] <= v) k++; return k; };
+  const show = k => { cur = k; range.max = starts.length; range.value = k + 1; count.textContent = "Frame " + (k + 1) + " of " + starts.length; };
+  const setPlaying = on => { play.textContent = on ? "❚❚" : "▶︎"; play.setAttribute("aria-label", on ? "Pause" : "Play"); };
+  const tick = () => { show(frameAt(video.currentTime)); raf = video.paused ? 0 : requestAnimationFrame(tick); };
+  const go = k => { video.pause(); k = (k + starts.length) % starts.length; show(k); video.currentTime = (starts[k] + 0.5) / FPS; };
+  video.addEventListener("play", () => { setPlaying(true); if (!raf) raf = requestAnimationFrame(tick); });
+  video.addEventListener("pause", () => { setPlaying(false); });
+  video.addEventListener("click", () => video.paused ? video.play() : video.pause());
+  play.onclick = () => video.paused ? video.play() : video.pause();
+  back.onclick = () => go(cur - 1); next.onclick = () => go(cur + 1);
+  first.onclick = () => go(0); last.onclick = () => go(starts.length - 1);
+  range.oninput = () => go(+range.value - 1);
+  fig.addEventListener("keydown", e => {
+    if (e.target.closest(".variant-switch, a") || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === "ArrowLeft") go(cur - 1); else if (e.key === "ArrowRight") go(cur + 1);
+    else if (e.key === " " || e.key === "k") { video.paused ? video.play() : video.pause(); } else return;
+    e.preventDefault();
+  });
+  // a new version (e.g. inches) keeps the same frame and play state
+  box.swap = (src, frames, poster) => {
+    const k = cur, playing = !video.paused;
+    starts = frames; video.poster = poster;
+    video.addEventListener("loadeddata", () => { go(Math.min(k, starts.length - 1)); if (playing) video.play(); }, {once: true});
+    loadVideo(video, src);
+  };
+  show(starts.length - 1);
+  img.replaceWith(video);
+  box.after(bar);
+  video.addEventListener("loadeddata", () => {
+    box.querySelector(".play")?.remove();
+    if (at !== null) go(at);
+    else if (autoplay) video.play().catch(() => setPlaying(false));
+    else setPlaying(false);
+  }, {once: true});
+  loadVideo(video, box.dataset.video);
+  return video;
+}
+document.querySelectorAll(".player .play").forEach(btn => {
+  btn.addEventListener("click", () => {
+    btn.disabled = true; btn.textContent = "Loading animation…";
+    startPlayer(btn.closest(".player"));
+  });
+});
+// Version switches (e.g. cm | inches, or one tide gauge per button): swap the still or the video, the links and the text
 document.querySelectorAll(".variant-switch button").forEach(btn => {
   btn.addEventListener("click", () => {
-    const fig = btn.closest("figure"), img = fig.querySelector("img");
+    const fig = btn.closest("figure"), box = fig.querySelector(".player"), png = btn.dataset.png;
     btn.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === btn));
-    const anim = btn.dataset.anim, png = btn.dataset.png;
-    if (anim) img.dataset.anim = anim;
-    img.src = anim && !fig.querySelector(".play") ? anim : png;
-    fig.querySelectorAll(".figlinks:not(.downloads) a").forEach((a, i) => { a.href = anim && i === 0 ? anim : png; });
+    if (box && btn.dataset.video) {
+      box.dataset.video = btn.dataset.video; box.dataset.frames = btn.dataset.frames;
+      if (box.swap) box.swap(btn.dataset.video, framesOf(btn), png);
+      else box.querySelector("img").src = png;
+    } else fig.querySelector("img").src = png;
+    fig.querySelectorAll(".figlinks:not(.downloads) a").forEach((a, i) => { a.href = btn.dataset.video && i === 0 ? btn.dataset.video : png; });
     [[".figheading span", "title"], [".figsub", "sub"], [".figsource", "source"], [".fignotes", "notes"]].forEach(([sel, key]) => {
       const el = fig.querySelector(sel);
       if (el && btn.dataset[key] !== undefined) el.innerHTML = btn.dataset[key];
     });
-  });
-});
-// Animations load only when played
-document.querySelectorAll(".player .play").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const img = btn.parentElement.querySelector("img");
-    btn.disabled = true; btn.textContent = "Loading animation…";
-    img.addEventListener("load", () => btn.remove(), {once: true});
-    img.src = img.dataset.anim;
   });
 });
 </script>
@@ -343,7 +418,7 @@ document.querySelectorAll(".player .play").forEach(btn => {
 // Site search: every figure on every tab, and the glossary, from search-index.json (built by update_site.py)
 (() => {
   const input = document.getElementById("site-search"), box = document.getElementById("search-results");
-  const up = "../", src = up + "search-index.json?v=20261211";
+  const up = "../", src = up + "search-index.json?v=20261217";
   let index = null, sel = -1;
   const fold = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const load = () => index ? Promise.resolve(index) : fetch(src).then(r => r.json()).then(d => {

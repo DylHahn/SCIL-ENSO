@@ -200,6 +200,28 @@ def toc_html(groups):
     return f'<nav class="toc" aria-label="Figures on this page">\n' + "\n".join(parts) + "\n</nav>"
 
 
+VIDEO_FPS = 25                     # enso_anim.save_video: each animation frame is held for whole video frames
+
+
+def frame_starts(webp):
+    """Video frame (at VIDEO_FPS) at which each frame of an animated WebP starts in its MP4, read from the WebP's
+    frame durations (ANMF chunks), so the page player can step one animation frame at a time."""
+    b, i, starts, t = webp.read_bytes(), 12, [], 0
+    while i + 8 <= len(b):
+        tag, n = b[i:i + 4], int.from_bytes(b[i + 4:i + 8], "little")
+        if tag == b"ANMF":
+            starts.append(t)
+            t += max(1, round(int.from_bytes(b[i + 20:i + 23], "little") / 1000 * VIDEO_FPS))
+        i += 8 + n + (n & 1)
+    return ",".join(map(str, starts))
+
+
+def video_attrs(script, label, extra, webp, up):
+    """data-video / data-frames for the frame-by-frame player (the MP4 download, see downloads_html)."""
+    mp4 = CLEAN_DIR / "x" / f"{clean_name(script, label, extra)}.mp4"
+    return f' data-video="{up}downloads/{mp4.name}" data-frames="{frame_starts(webp)}"'
+
+
 def downloads_html(page, script, s, animated, up):
     """Copy the figure's files to docs/downloads/ and return the download links: the figure and, for animations,
     the MP4 video, for each version (cm | inches)."""
@@ -370,7 +392,7 @@ def write_page(page):
                 for e in (".png", ".webp"):
                     if (src / f"{vs}{e}").exists():
                         shutil.copy2(src / f"{vs}{e}", img_dir / f"{vs}{e}")
-                anim = f' data-anim="img/{vs}.webp"' if animated else ""
+                anim = video_attrs(script, label, _, src / f"{vs}.webp", up) if animated else ""
                 t = page_text(src, vs)
                 words = "".join(f' data-{k}="{html.escape(v)}"' for k, v in (
                     ("title", inline(t.get("title", short))), ("sub", inline(t.get("subtitle", ""))),
@@ -385,13 +407,19 @@ def write_page(page):
         with Image.open(img_dir / f"{s}.png") as im:
             w, h = im.size                      # width/height reserve the space before the image loads
         if animated:
-            # click to play: the still (last frame) is shown first; the animation loads only when asked for
-            mb = (img_dir / f"{s}.webp").stat().st_size / 1e6
-            media = (f'<div class="player"><img src="img/{s}.png" data-anim="img/{s}.webp" alt="{alt}" '
+            # click to play: the still (last frame) is shown first; the video loads only when asked for and plays
+            # in a player that can pause and step one frame at a time (site/page.html)
+            label0, extra0 = FIGURE_VARIANTS.get(script, [("", [])])[0]
+            vid = video_attrs(script, label0, extra0, src / f"{s}.webp", up)
+            mp4 = CLEAN_DIR / (page["slug"] or "el-nino") / f"{clean_name(script, label0, extra0)}.mp4"
+            mb = mp4.stat().st_size / 1e6 if mp4.exists() else (img_dir / f"{s}.webp").stat().st_size / 1e6
+            size = f"{mb:.0f} MB" if mb >= 1 else "under 1 MB"
+            media = (f'<div class="player"{vid}><img src="img/{s}.png" alt="{alt}" '
                      f'width="{w}" height="{h}" decoding="async">'
                      f'<button type="button" class="play"><span aria-hidden="true">▶</span> Play animation '
-                     f'<span class="size">({mb:.0f} MB)</span></button></div>')
-            links = (f'<p class="figlinks"><a href="img/{s}.webp" target="_blank" rel="noopener">Open the animation in a '
+                     f'<span class="size">({size})</span></button></div>')
+            href = vid.split('data-video="')[1].split('"')[0]
+            links = (f'<p class="figlinks"><a href="{href}" target="_blank" rel="noopener">Open the video in a '
                      f'new tab</a> · <a href="img/{s}.png" target="_blank" rel="noopener">still image of the final '
                      f'frame</a></p>')
         else:

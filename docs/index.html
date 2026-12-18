@@ -212,6 +212,17 @@
           white-space: nowrap; }
   .play:hover, .play:focus-visible { background: var(--accent); border-color: var(--accent); }
   .play .size { font-weight: 400; opacity: .8; font-size: 14px; }
+  .player video { display: block; width: 100%; height: auto; background: var(--bg); }
+  .vctl { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; color: var(--text-2);
+          font-variant-numeric: tabular-nums; }
+  .vctl button { font: inherit; font-size: 15px; line-height: 1; color: var(--text); background: transparent;
+                 border: 1px solid var(--line); border-radius: 999px; width: 34px; height: 30px; cursor: pointer;
+                 display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 0; }
+  .vctl button:hover, .vctl button:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .vctl button.vplay { width: 42px; }
+  .vctl input[type=range] { flex: 1; min-width: 60px; accent-color: var(--accent); }
+  .vctl .vcount { min-width: 9.5em; text-align: right; white-space: nowrap; }
+  @media (max-width: 560px) { .vctl .vcount { min-width: 0; font-size: 12px; } }
   /* interactive 3D view */
   .ocean3d { background: var(--surface); border-radius: 10px; padding: 18px 20px 16px; }
   .o3-bar { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 10px; }
@@ -271,7 +282,7 @@
   <p class="kicker">El Niño 2026/2027 · Overview</p>
   <h1>The 2026/2027 El Niño in historical context</h1>
   <p class="lede">A strong <span class="term" tabindex="0" data-def="A periodic warming of the central and eastern equatorial Pacific Ocean, with related changes in winds and rainfall, recurring every two to seven years.">El Niño<span class="vh"> (A periodic warming of the central and eastern equatorial Pacific Ocean, with related changes in winds and rainfall, recurring every two to seven years.)</span></span> is developing in the equatorial Pacific. This overview summarises how it compares with every El Niño since 1950 and what NOAA expects next; the other El Niño tabs look in detail at the sea surface, the ocean below it, <span class="term" tabindex="0" data-def="Pulses of warm water that travel east along the equator beneath the surface, crossing the Pacific in about two months.">Kelvin waves<span class="vh"> (Pulses of warm water that travel east along the equator beneath the surface, crossing the Pacific in about two months.)</span></span>, and records and forecasts.</p>
-  <p class="meta">Updated December 11, 2026. Data: NOAA observations, reanalysis and official forecasts. Select a figure to view it at full resolution.</p>
+  <p class="meta">Updated December 17, 2026. Data: NOAA observations, reanalysis and official forecasts. Select a figure to view it at full resolution.</p>
 </header>
 <section class="explainer" aria-labelledby="start-here">
   <h2 id="start-here">Start here: El Niño in one minute</h2>
@@ -301,7 +312,7 @@
     <dt>Forecast</dt><dd>NOAA&#x27;s December 2026 outlook gives a 96% probability of a very strong event (≥ +2.0 °C), with a median forecast peak of +2.3 °C in Nov 2026–Jan 2027.</dd>
     <dt>Southern California</dt><dd>Coastal waters have recorded 272 <span class="term" tabindex="0" data-def="A spell of at least five days when sea surface temperature is above the 90th percentile for the time of year (Hobday et al., 2016).">marine heatwave<span class="vh"> (A spell of at least five days when sea surface temperature is above the 90th percentile for the time of year (Hobday et al., 2016).)</span></span> days in 2026 through 14 November, the most on record for the date. NOAA&#x27;s outlook gives Los Angeles a 60–70% chance of a wetter-than-normal December–February.</dd>
   </dl>
-  <p class="asof">Computed from the latest NOAA data when this page was built (December 11, 2026).</p>
+  <p class="asof">Computed from the latest NOAA data when this page was built (December 17, 2026).</p>
 </section>
 <nav class="toc" aria-label="Figures on this page">
 <div class="toc-group"><p>Compared with every El Niño since 1950</p><ol><li value="1"><a href="#g1">Animation: development compared with every El Niño since 1950</a></li><li value="2"><a href="#g2">Interactive: explore every El Niño since 1950</a></li></ol></div>
@@ -316,8 +327,8 @@
   <li><b>Most water above 28 °C on record for the time of year</b> In October, the equatorial Pacific (5°S–5°N) held 14.6 × 10¹⁴ m³ of water warmer than 28 °C, the temperature at which the ocean can sustain heavy tropical rainfall, against a previous high of 11.4 × 10¹⁴ m³ (1997/1998) among the 13 El Niño events since 1980.</li>
 </ol>
 <h2 class="section">Compared with every El Niño since 1950</h2><p class="intro">How this event has developed compared with all 22 El Niño events since 1950, measured at the same point in the year.</p>
-<figure id="g1"><h3 class="figheading">Figure 1. <span>The 2026/2027 El Niño and every El Niño since 1950</span></h3><p class="figsub">Monthly indices, each event aligned on January of its first year. Box: rank of the current event at the same stage.</p><p class="takeaway">At the latest month, 2026/2027 is warmer than every El Niño since 1950 at the same stage, both at the surface and in the upper ocean.</p><div class="player"><img src="img/01_anim_timeseries.png" data-anim="img/01_anim_timeseries.webp" alt="Animated line charts in which every El Niño since 1950 advances month by month from January of its onset year. Niño 3.4 sea surface temperature: +3.3 °C in Nov, against a previous maximum of +2.7 °C at the same stage; Niño 1+2 sea surface temperature: +5.3 °C in Nov, against a previous maximum of +4.3 °C at the same stage; Upper-ocean (0–200 m) temperature: +4.7 °C in Oct, against a previous maximum of +3.6 °C at the same stage." width="2562" height="1140" decoding="async"><button type="button" class="play"><span aria-hidden="true">▶</span> Play animation <span class="size">(3 MB)</span></button></div><figcaption><dl class="figinfo"><dt>What it shows</dt><dd>Monthly Niño 3.4, Niño 1+2 and upper-ocean anomalies for every El Niño since 1950, aligned by onset year and drawn month by month; the box in each panel ranks the current event against all past events at the same stage.</dd><dt>How it relates to El Niño</dt><dd>Comparing every event at the same time of year shows whether 2026/2027 is an ordinary strong El Niño or is developing faster and further than past events, which helps judge how strong its peak may become.</dd><dt>Data</dt><dd>NOAA ERSST v5 (Niño 3.4 and Niño 1+2 sea surface temperature) and NCEP GODAS (upper-200 m temperature), anomalies from 1991–2020; El Niño events from NOAA CPC&#x27;s Relative Oceanic Niño Index (RONI).</dd><dt>Resolution</dt><dd>ERSST v5: 2° grid, monthly; NCEP GODAS: 1° longitude × ⅓° latitude near the equator, 10 m depth levels, monthly; RONI: one index value per overlapping 3-month season</dd><dt>Get the data</dt><dd><a href="https://psl.noaa.gov/data/gridded/data.noaa.ersst.v5.html" target="_blank" rel="noopener">ERSST v5 (NOAA PSL)</a> · <a href="https://psl.noaa.gov/data/gridded/data.godas.html" target="_blank" rel="noopener">NCEP GODAS ocean reanalysis (NOAA PSL)</a> · <a href="https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt" target="_blank" rel="noopener">Relative Oceanic Niño Index (NOAA CPC)</a></dd><dt>Source and method</dt><dd class="figsource">Data: NOAA ERSST v5 and NCEP GODAS; events from NOAA CPC RONI (≥ 5 overlapping seasons at +0.5 °C or more). Anomalies relative to the 1991–2020 monthly climatology.</dd></dl><p class="figlinks"><a href="img/01_anim_timeseries.webp" target="_blank" rel="noopener">Open the animation in a new tab</a> · <a href="img/01_anim_timeseries.png" target="_blank" rel="noopener">still image of the final frame</a></p><p class="figlinks downloads"><b>Download:</b> <a href="downloads/anim_timeseries.png" download>Figure (PNG)</a> · <a href="downloads/anim_timeseries.mp4" download>Video (MP4)</a></p><details class="how"><summary>How to read this figure</summary><p>Each line is one El Niño. The horizontal axis runs from January of the year the event began to December of the following year; the vertical axis shows how much warmer than normal the water was. A line above the others at a given month means that event was further developed at that point in the year.</p></details></figcaption></figure>
-<figure id="g2" class="explorer" data-src="img/02_interactive_data.json?v=20261211">
+<figure id="g1"><h3 class="figheading">Figure 1. <span>The 2026/2027 El Niño and every El Niño since 1950</span></h3><p class="figsub">Monthly indices, each event aligned on January of its first year. Box: rank of the current event at the same stage.</p><p class="takeaway">At the latest month, 2026/2027 is warmer than every El Niño since 1950 at the same stage, both at the surface and in the upper ocean.</p><div class="player" data-video="downloads/anim_timeseries.mp4" data-frames="0,11,13,15,17,28,30,32,34,45,47,49,51,62,64,66,68,79,81,83,85,96,98,100,102,113,115,117,119,130,132,134,136,147,149,151,153,164,166,168,170,205,207,209,211,213,215,217,219,221,223,225,227,229,231,233,235,237,239,241,243,245,247,249,251,253,255,257,259,261,263,265,267,269,271,273,275,277,279,281,283,285,287,289,291,293,295,297,299,301,303,305,307"><img src="img/01_anim_timeseries.png" alt="Animated line charts in which every El Niño since 1950 advances month by month from January of its onset year. Niño 3.4 sea surface temperature: +3.3 °C in Nov, against a previous maximum of +2.7 °C at the same stage; Niño 1+2 sea surface temperature: +5.3 °C in Nov, against a previous maximum of +4.3 °C at the same stage; Upper-ocean (0–200 m) temperature: +4.7 °C in Oct, against a previous maximum of +3.6 °C at the same stage." width="2562" height="1140" decoding="async"><button type="button" class="play"><span aria-hidden="true">▶</span> Play animation <span class="size">(under 1 MB)</span></button></div><figcaption><dl class="figinfo"><dt>What it shows</dt><dd>Monthly Niño 3.4, Niño 1+2 and upper-ocean anomalies for every El Niño since 1950, aligned by onset year and drawn month by month; the box in each panel ranks the current event against all past events at the same stage.</dd><dt>How it relates to El Niño</dt><dd>Comparing every event at the same time of year shows whether 2026/2027 is an ordinary strong El Niño or is developing faster and further than past events, which helps judge how strong its peak may become.</dd><dt>Data</dt><dd>NOAA ERSST v5 (Niño 3.4 and Niño 1+2 sea surface temperature) and NCEP GODAS (upper-200 m temperature), anomalies from 1991–2020; El Niño events from NOAA CPC&#x27;s Relative Oceanic Niño Index (RONI).</dd><dt>Resolution</dt><dd>ERSST v5: 2° grid, monthly; NCEP GODAS: 1° longitude × ⅓° latitude near the equator, 10 m depth levels, monthly; RONI: one index value per overlapping 3-month season</dd><dt>Get the data</dt><dd><a href="https://psl.noaa.gov/data/gridded/data.noaa.ersst.v5.html" target="_blank" rel="noopener">ERSST v5 (NOAA PSL)</a> · <a href="https://psl.noaa.gov/data/gridded/data.godas.html" target="_blank" rel="noopener">NCEP GODAS ocean reanalysis (NOAA PSL)</a> · <a href="https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt" target="_blank" rel="noopener">Relative Oceanic Niño Index (NOAA CPC)</a></dd><dt>Source and method</dt><dd class="figsource">Data: NOAA ERSST v5 and NCEP GODAS; events from NOAA CPC RONI (≥ 5 overlapping seasons at +0.5 °C or more). Anomalies relative to the 1991–2020 monthly climatology.</dd></dl><p class="figlinks"><a href="downloads/anim_timeseries.mp4" target="_blank" rel="noopener">Open the video in a new tab</a> · <a href="img/01_anim_timeseries.png" target="_blank" rel="noopener">still image of the final frame</a></p><p class="figlinks downloads"><b>Download:</b> <a href="downloads/anim_timeseries.png" download>Figure (PNG)</a> · <a href="downloads/anim_timeseries.mp4" download>Video (MP4)</a></p><details class="how"><summary>How to read this figure</summary><p>Each line is one El Niño. The horizontal axis runs from January of the year the event began to December of the following year; the vertical axis shows how much warmer than normal the water was. A line above the others at a given month means that event was further developed at that point in the year.</p></details></figcaption></figure>
+<figure id="g2" class="explorer" data-src="img/02_interactive_data.json?v=20261217">
   <p class="takeaway">Pick a measure and a month to see where 2026/2027 ranks among every El Niño since 1950.</p>
   <div class="ex-controls" role="group" aria-label="Measure shown"></div>
   <p class="ex-desc"></p>
@@ -649,28 +660,92 @@
   });
   addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
 })();
-// Version switches (e.g. cm | inches, or one tide gauge per button): swap the still and the animation, keeping play state
+// Animations: a still of the last frame until played, then the MP4 in a player that can pause and step one
+// animation frame at a time. data-frames lists the video frame (25 per second) where each animation frame starts.
+const FPS = 25;
+function framesOf(el) { return el.dataset.frames.split(",").map(Number); }
+// the whole file is loaded first, so that stepping to any frame works on every server and browser
+const blobCache = {};
+function loadVideo(video, url) {
+  blobCache[url] ??= fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+                               .then(b => URL.createObjectURL(b));
+  return blobCache[url].then(src => { video.src = src; }, () => { video.src = url; });
+}
+function startPlayer(box, autoplay = true, at = null) {
+  const img = box.querySelector("img"), fig = box.closest("figure");
+  const video = document.createElement("video");
+  Object.assign(video, {muted: true, loop: true, playsInline: true, preload: "auto", poster: img.src});
+  video.setAttribute("aria-label", img.alt);
+  video.width = img.width; video.height = img.height;
+  let starts = framesOf(box), cur = 0, raf = 0;
+  const bar = document.createElement("div");
+  bar.className = "vctl";
+  bar.innerHTML = '<button type="button" class="vfirst" title="First frame" aria-label="First frame">⏮</button>'
+    + '<button type="button" class="vback" title="Previous frame (←)" aria-label="Previous frame">◀︎</button>'
+    + '<button type="button" class="vplay" title="Play or pause (space)" aria-label="Pause">❚❚</button>'
+    + '<button type="button" class="vnext" title="Next frame (→)" aria-label="Next frame">▶︎</button>'
+    + '<button type="button" class="vlast" title="Last frame" aria-label="Last frame">⏭</button>'
+    + '<input type="range" min="1" value="1" aria-label="Frame">'
+    + '<span class="vcount" aria-live="off"></span>';
+  const [first, back, play, next, last, range, count] = bar.children;
+  const frameAt = t => { const v = Math.floor(t * FPS + 1e-6); let k = 0; while (k + 1 < starts.length && starts[k + 1] <= v) k++; return k; };
+  const show = k => { cur = k; range.max = starts.length; range.value = k + 1; count.textContent = "Frame " + (k + 1) + " of " + starts.length; };
+  const setPlaying = on => { play.textContent = on ? "❚❚" : "▶︎"; play.setAttribute("aria-label", on ? "Pause" : "Play"); };
+  const tick = () => { show(frameAt(video.currentTime)); raf = video.paused ? 0 : requestAnimationFrame(tick); };
+  const go = k => { video.pause(); k = (k + starts.length) % starts.length; show(k); video.currentTime = (starts[k] + 0.5) / FPS; };
+  video.addEventListener("play", () => { setPlaying(true); if (!raf) raf = requestAnimationFrame(tick); });
+  video.addEventListener("pause", () => { setPlaying(false); });
+  video.addEventListener("click", () => video.paused ? video.play() : video.pause());
+  play.onclick = () => video.paused ? video.play() : video.pause();
+  back.onclick = () => go(cur - 1); next.onclick = () => go(cur + 1);
+  first.onclick = () => go(0); last.onclick = () => go(starts.length - 1);
+  range.oninput = () => go(+range.value - 1);
+  fig.addEventListener("keydown", e => {
+    if (e.target.closest(".variant-switch, a") || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === "ArrowLeft") go(cur - 1); else if (e.key === "ArrowRight") go(cur + 1);
+    else if (e.key === " " || e.key === "k") { video.paused ? video.play() : video.pause(); } else return;
+    e.preventDefault();
+  });
+  // a new version (e.g. inches) keeps the same frame and play state
+  box.swap = (src, frames, poster) => {
+    const k = cur, playing = !video.paused;
+    starts = frames; video.poster = poster;
+    video.addEventListener("loadeddata", () => { go(Math.min(k, starts.length - 1)); if (playing) video.play(); }, {once: true});
+    loadVideo(video, src);
+  };
+  show(starts.length - 1);
+  img.replaceWith(video);
+  box.after(bar);
+  video.addEventListener("loadeddata", () => {
+    box.querySelector(".play")?.remove();
+    if (at !== null) go(at);
+    else if (autoplay) video.play().catch(() => setPlaying(false));
+    else setPlaying(false);
+  }, {once: true});
+  loadVideo(video, box.dataset.video);
+  return video;
+}
+document.querySelectorAll(".player .play").forEach(btn => {
+  btn.addEventListener("click", () => {
+    btn.disabled = true; btn.textContent = "Loading animation…";
+    startPlayer(btn.closest(".player"));
+  });
+});
+// Version switches (e.g. cm | inches, or one tide gauge per button): swap the still or the video, the links and the text
 document.querySelectorAll(".variant-switch button").forEach(btn => {
   btn.addEventListener("click", () => {
-    const fig = btn.closest("figure"), img = fig.querySelector("img");
+    const fig = btn.closest("figure"), box = fig.querySelector(".player"), png = btn.dataset.png;
     btn.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === btn));
-    const anim = btn.dataset.anim, png = btn.dataset.png;
-    if (anim) img.dataset.anim = anim;
-    img.src = anim && !fig.querySelector(".play") ? anim : png;
-    fig.querySelectorAll(".figlinks:not(.downloads) a").forEach((a, i) => { a.href = anim && i === 0 ? anim : png; });
+    if (box && btn.dataset.video) {
+      box.dataset.video = btn.dataset.video; box.dataset.frames = btn.dataset.frames;
+      if (box.swap) box.swap(btn.dataset.video, framesOf(btn), png);
+      else box.querySelector("img").src = png;
+    } else fig.querySelector("img").src = png;
+    fig.querySelectorAll(".figlinks:not(.downloads) a").forEach((a, i) => { a.href = btn.dataset.video && i === 0 ? btn.dataset.video : png; });
     [[".figheading span", "title"], [".figsub", "sub"], [".figsource", "source"], [".fignotes", "notes"]].forEach(([sel, key]) => {
       const el = fig.querySelector(sel);
       if (el && btn.dataset[key] !== undefined) el.innerHTML = btn.dataset[key];
     });
-  });
-});
-// Animations load only when played
-document.querySelectorAll(".player .play").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const img = btn.parentElement.querySelector("img");
-    btn.disabled = true; btn.textContent = "Loading animation…";
-    img.addEventListener("load", () => btn.remove(), {once: true});
-    img.src = img.dataset.anim;
   });
 });
 </script>
@@ -678,7 +753,7 @@ document.querySelectorAll(".player .play").forEach(btn => {
 // Site search: every figure on every tab, and the glossary, from search-index.json (built by update_site.py)
 (() => {
   const input = document.getElementById("site-search"), box = document.getElementById("search-results");
-  const up = "", src = up + "search-index.json?v=20261211";
+  const up = "", src = up + "search-index.json?v=20261217";
   let index = null, sel = -1;
   const fold = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const load = () => index ? Promise.resolve(index) : fetch(src).then(r => r.json()).then(d => {
