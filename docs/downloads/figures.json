@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-19",
  "site": "https://dylhahn.github.io/SCIL-ENSO/",
  "author": "Dylan Hahn",
  "note": "Figures (no title or notes in the image) at fixed addresses, refreshed at every site update. Text fields describe the current data.",
@@ -14,7 +14,7 @@
    "how_to_read": "Each line is one El Niño. The horizontal axis runs from January of the year the event began to December of the following year; the vertical axis shows how much warmer than normal the water was. A line above the others at a given month means that event was further developed at that point in the year.",
    "relation": "Comparing every event at the same time of year shows whether 2026/2027 is an ordinary strong El Niño or is developing faster and further than past events, which helps judge how strong its peak may become.",
    "data": "NOAA ERSST v5 (Niño 3.4 and Niño 1+2 sea surface temperature) and NCEP GODAS (upper-200 m temperature), anomalies from 1991–2020; El Niño events from NOAA CPC's Relative Oceanic Niño Index (RONI).",
-   "description": "Animated line charts in which every El Niño since 1950 advances month by month from January of its onset year. Niño 3.4 sea surface temperature: +3.3 °C in Nov, against a previous maximum of +2.7 °C at the same stage; Niño 1+2 sea surface temperature: +5.3 °C in Nov, against a previous maximum of +4.3 °C at the same stage; Upper-ocean (0–200 m) temperature: +4.7 °C in Oct, against a previous maximum of +3.6 °C at the same stage.",
+   "description": "Animated line charts in which every El Niño since 1950 advances month by month from January of its onset year. Niño 3.4 sea surface temperature: +3.3 °C in Nov, against a previous maximum of +2.7 °C at the same stage; Niño 1+2 sea surface temperature: +5.3 °C in Nov, against a previous maximum of +4.3 °C at the same stage; Upper-ocean (0–200 m) temperature: +4.2 °C in Nov, against a previous maximum of +3.6 °C at the same stage.",
    "animated": true,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_timeseries.png",
@@ -147,7 +147,7 @@
    "how_to_read": "Each block is the tropical Pacific seen from the south-east, with Asia at the far left and South America at the right. The coloured lower surface is the base of the warm layer: red where it lies deep, blue where it is close to the surface. The thin top sheet is the sea surface temperature.",
    "relation": "The trade winds normally hold the warm layer deep in the west and shallow in the east. When the winds weaken during El Niño, the warm layer flattens, so cold water no longer reaches the surface near South America and the eastern Pacific warms from below.",
    "data": "NCEP GODAS ocean reanalysis, monthly temperature in 10 m levels to 205 m, via NOAA PSL; normal = 1991–2020 mean temperature.",
-   "description": "Rotating 3D animation of the tropical Pacific comparing a normal year with 2026 from January 2026 to October 2026. In October, the base of the warm layer on the equator east of 130°W lay at about 141 m in 2026, against 56 m normally.",
+   "description": "Rotating 3D animation of the tropical Pacific comparing a normal year with 2026 from January 2026 to November 2026. In November, the base of the warm layer on the equator east of 130°W lay at about 143 m in 2026, against 60 m normally.",
    "animated": true,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_3d.png",
@@ -199,7 +199,7 @@
    "how_to_read": "Each map shows how far below the surface the warm upper layer reaches (the depth of the 20 °C isotherm). Dark red means warm water extends deep; blue means the warm layer is thin. Watch the band between the dashed lines: during El Niño the red area spreads east along the equator.",
    "relation": "Warm water volume is one of the earliest signs of El Niño: it builds up along the equator in the months before an event and is drained away from the equator as the event peaks and fades.",
    "data": "NCEP GODAS ocean reanalysis, monthly temperature to 205 m, via NOAA PSL; warm water volume as defined by NOAA PMEL (above 20 °C, 5°S–5°N, 120°E–80°W).",
-   "description": "Animated maps of the depth of the 20 °C isotherm across the tropical Pacific from January of each El Niño's first year to December of the next, for 2026/2027, 2023/2024, 2015/2016, 1997/1998 and 1982/1983 (the current event to October 2026) and the 1991–2020 normal. In October of the first year, the equatorial warm water volume departed from normal by +2.6 × 10¹⁴ m³ in 2026/2027, +0.8 × 10¹⁴ m³ in 2023/2024, +0.9 × 10¹⁴ m³ in 2015/2016, +1.4 × 10¹⁴ m³ in 1997/1998 and +2.7 × 10¹⁴ m³ in 1982/1983.",
+   "description": "Animated maps of the depth of the 20 °C isotherm across the tropical Pacific from January of each El Niño's first year to December of the next, for 2026/2027, 2023/2024, 2015/2016, 1997/1998 and 1982/1983 (the current event to November 2026) and the 1991–2020 normal. In November of the first year, the equatorial warm water volume departed from normal by +1.4 × 10¹⁴ m³ in 2026/2027, +0.5 × 10¹⁴ m³ in 2023/2024, +0.4 × 10¹⁴ m³ in 2015/2016, +0.6 × 10¹⁴ m³ in 1997/1998 and +2.4 × 10¹⁴ m³ in 1982/1983.",
    "animated": true,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_warm_water.png",
@@ -216,7 +216,7 @@
    "how_to_read": "Each slice runs along the equator from Asia (left) to South America (right) and from 5 m down to 200 m. Colours mark temperature layers, from below 20 °C (dark blue) to above 29 °C (dark red); compare each year with the Normal panel at the bottom to see how much deeper and farther east the warm layers reach. The bar beside each slice adds up the volume in each layer, warmest on the left.",
    "relation": "Water above about 28 °C fuels the deep thunderstorms of the tropics. The more of it there is and the farther east it reaches, the farther the tropical rainfall belt shifts, which drives El Niño's effects on weather elsewhere.",
    "data": "NCEP GODAS ocean reanalysis, monthly temperature to 205 m, via NOAA PSL; sections 2°S–2°N, volumes 5°S–5°N, 120°E–80°W; normal = 1991–2020 mean temperature.",
-   "description": "Animated equatorial Pacific sections coloured by temperature layer from January of each El Niño's first year to December of the next, for 2026/2027, 2023/2024, 2015/2016, 1997/1998, 1982/1983 and Normal (1991–2020) (the current event to October 2026), with bars of warm water volume by layer. In October of the first year, water above 28 °C between 5°S and 5°N totalled 14.6 × 10¹⁴ m³ in 2026/2027, 11.1 × 10¹⁴ m³ in 2023/2024, 11.3 × 10¹⁴ m³ in 2015/2016, 11.4 × 10¹⁴ m³ in 1997/1998, 9.3 × 10¹⁴ m³ in 1982/1983 and 7.6 × 10¹⁴ m³ in Normal (1991–2020); water above 20 °C totalled 27.0, 25.2, 25.3, 25.8, 27.1 and 24.4 × 10¹⁴ m³ respectively.",
+   "description": "Animated equatorial Pacific sections coloured by temperature layer from January of each El Niño's first year to December of the next, for 2026/2027, 2023/2024, 2015/2016, 1997/1998, 1982/1983 and Normal (1991–2020) (the current event to November 2026), with bars of warm water volume by layer. In November of the first year, water above 28 °C between 5°S and 5°N totalled 14.8 × 10¹⁴ m³ in 2026/2027, 11.4 × 10¹⁴ m³ in 2023/2024, 11.3 × 10¹⁴ m³ in 2015/2016, 11.9 × 10¹⁴ m³ in 1997/1998, 9.8 × 10¹⁴ m³ in 1982/1983 and 7.6 × 10¹⁴ m³ in Normal (1991–2020); water above 20 °C totalled 26.3, 25.5, 25.3, 25.5, 27.3 and 24.9 × 10¹⁴ m³ respectively.",
    "animated": true,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_warm_layers.png",
@@ -233,7 +233,7 @@
    "how_to_read": "Time runs down the page, one row per month; position runs left to right from the western Pacific to South America. Colours show the average temperature anomaly of the top 200 m. Diagonal streaks running down and to the right are Kelvin waves: pulses of warm water that cross the Pacific beneath the surface in about two months.",
    "relation": "Following the upper-ocean heat month by month shows the Kelvin waves that carried warm water east, and the build-up below the surface that came before the surface warming.",
    "data": "NCEP GODAS ocean reanalysis, monthly mean temperature of the top 200 m over 2°S–2°N, via NOAA PSL; anomalies from 1991–2020.",
-   "description": "Longitude–time diagrams of upper-200 m temperature anomalies along the equatorial Pacific for 2026/2027, 2023/2024, 2015/2016, 1997/1998 and 1982/1983. Central–eastern Pacific mean in October: 2026 +4.7 °C; 2023 +1.3 °C; 2015 +2.4 °C; 1997 +3.6 °C; 1982 +3.0 °C.",
+   "description": "Longitude–time diagrams of upper-200 m temperature anomalies along the equatorial Pacific for 2026/2027, 2023/2024, 2015/2016, 1997/1998 and 1982/1983. Central–eastern Pacific mean in November: 2026 +4.2 °C; 2023 +1.6 °C; 2015 +2.4 °C; 1997 +3.6 °C; 1982 +3.0 °C.",
    "animated": false,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/hovmoller_upper_ocean.png"
@@ -249,7 +249,7 @@
    "how_to_read": "Time runs down the page, one row per day, from October of the year before each El Niño; position runs left to right from the western Pacific to South America. Red streaks are westerly wind bursts: spells of wind blowing toward South America, against the usual trade winds. Each strong burst is followed by a Kelvin wave in the figures below.",
    "relation": "The trade winds normally pile warm water up in the western Pacific. Westerly wind bursts briefly reverse them, sending pulses of warm water east as Kelvin waves; repeated bursts, and the weakening of the trade winds as the ocean warms, are what turn a developing El Niño into a strong one.",
    "data": "NOAA NCEI Blended Sea Winds v2, daily 10 m zonal wind (0.25°), averaged over 5°S–5°N; anomalies from the NCEI 1991–2020 monthly climatology; 5-day running means. Days missing from NCEI's record (all of May 2026) are filled with CCMP v2.1 near-real-time winds (Remote Sensing Systems), adjusted to match NCEI.",
-   "description": "Longitude–time diagrams of daily equatorial east–west wind anomalies from October of the year before to January after the first year of the El Niños of 2026/2027, 2023/2024, 2015/2016 and 1997/1998. Westerly wind bursts from October to 8 December: 2026/2027 7, 2023/2024 9, 2015/2016 11 and 1997/1998 7.",
+   "description": "Longitude–time diagrams of daily equatorial east–west wind anomalies from October of the year before to January after the first year of the El Niños of 2026/2027, 2023/2024, 2015/2016 and 1997/1998. Westerly wind bursts from October to 17 December: 2026/2027 7, 2023/2024 10, 2015/2016 11 and 1997/1998 7.",
    "animated": false,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/hovmoller_winds.png"
@@ -265,7 +265,7 @@
    "how_to_read": "Top: sea level height (SSH) along the equator on the day shown, rising in the east as warm water piles up. Bottom: the Kelvin-wave signal day by day, with time running down the page, so each wave is a red streak slanting down to the right. White dashed lines trace each wave once it has crossed the Pacific. Use the cm and inches buttons above the figure to switch units.",
    "relation": "Kelvin waves carry warm water from the western to the eastern Pacific. Each one deepens the warm layer in the east and warms the surface there one to two months later, which helps forecasters anticipate further warming.",
    "data": "NOAA blended satellite altimetry, daily sea surface height anomaly (0.25°), averaged over 1°S–1°N, via NOAA CoastWatch ERDDAP; anomalies from the 2017–2024 seasonal cycle.",
-   "description": "Animated infographic of Kelvin waves along the equatorial Pacific from October 2025 to 8 December 2026, from daily satellite sea level. 7 Kelvin waves crossed the Pacific: wave 1 left 150°E on 23 November and reached 95°W on 29 January 2026 at 2.2 m/s; wave 2 left 150°E on 14 January and reached 95°W on 7 March 2026 at 2.8 m/s; wave 3 left 150°E on 14 March and reached 95°W on 5 May 2026 at 2.8 m/s; wave 4 left 150°E on 3 April and reached 95°W on 18 May 2026 at 3.3 m/s; wave 5 left 150°E on 2 July and reached 95°W on 21 August 2026 at 3.0 m/s; wave 6 left 150°E on 18 August and reached 95°W on 30 October 2026 at 2.0 m/s; wave 7 left 150°E on 24 September and reached 95°W on 8 November 2026 at 3.4 m/s. Sea level east of 130°W rose from -5 cm to +45 cm over the period.",
+   "description": "Animated infographic of Kelvin waves along the equatorial Pacific from October 2025 to 17 December 2026, from daily satellite sea level. 7 Kelvin waves crossed the Pacific: wave 1 left 150°E on 23 November and reached 95°W on 29 January 2026 at 2.2 m/s; wave 2 left 150°E on 14 January and reached 95°W on 7 March 2026 at 2.8 m/s; wave 3 left 150°E on 14 March and reached 95°W on 5 May 2026 at 2.8 m/s; wave 4 left 150°E on 3 April and reached 95°W on 18 May 2026 at 3.3 m/s; wave 5 left 150°E on 2 July and reached 95°W on 21 August 2026 at 3.0 m/s; wave 6 left 150°E on 19 August and reached 95°W on 27 October 2026 at 2.1 m/s; wave 7 left 150°E on 25 September and reached 95°W on 9 November 2026 at 3.3 m/s. Sea level east of 130°W rose from -5 cm to +44 cm over the period.",
    "animated": true,
    "files": {
     "cm.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_kelvin.png",
@@ -284,7 +284,7 @@
    "how_to_read": "Each dot is one Kelvin wave, placed at the date it was halfway across and at its speed; the right-hand axis gives the same speed as days to cross. Bigger dots raised sea level more; the bars show how precisely each speed is known. The grey band is the speed theory predicts for the fastest type of Kelvin wave; red and blue shading mark El Niño and La Niña.",
    "relation": "The speed of a Kelvin wave sets how long the warm water takes to reach South America, and so how much warning the ocean gives before the eastern Pacific warms. Speed depends on how the ocean is layered: a thicker warm layer and eastward currents make waves faster.",
    "data": "NOAA blended near-real-time altimetry (sea surface height anomaly, 0.25°, daily, from 2017), 1°S–1°N, via NOAA CoastWatch ERDDAP; ENSO state from NOAA CPC's RONI.",
-   "description": "Scatter chart of the speed of every Kelvin wave traced along the equatorial Pacific since 2017. The 7 waves of the 2026/2027 El Niño travelled at 2.2, 2.8, 2.8, 3.3, 3.0, 2.0 and 3.4 m/s, median 2.8 m/s; other clear waves since 2017 had a median of 2.8 m/s.",
+   "description": "Scatter chart of the speed of every Kelvin wave traced along the equatorial Pacific since 2017. The 7 waves of the 2026/2027 El Niño travelled at 2.2, 2.8, 2.8, 3.3, 3.0, 2.1 and 3.3 m/s, median 2.8 m/s; other clear waves since 2017 had a median of 2.8 m/s.",
    "animated": false,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/kelvin_speeds.png"
@@ -373,7 +373,7 @@
    "how_to_read": "Choose a tide gauge with the buttons above the figure; they are numbered from south to north. The map shows satellite sea level height (SSH) around the gauge (white star) day by day: a coastal Kelvin wave appears as a band of red along the shore. Below, the SSH at the satellite points nearest the gauge out at sea (black circles), its Kelvin-wave signal (SSH minus its 91-day average), so each passing wave stands out as a peak, and the rate of change of that signal in centimetres per day: red while sea level is rising and blue while it is falling, with larger values for a faster rise. Dashed lines appear as the numbered equatorial Kelvin waves of Figure 2 reach 95°W; a coastal peak soon after may be that wave arriving.",
    "relation": "Following the same waves from the equator to each stretch of coast shows how far along the Americas El Niño's Kelvin waves reach. Each one that arrives raises coastal sea level for a few weeks, adding to flooding risk at high tide, and warms the coastal ocean.",
    "data": "NOAA blended near-real-time altimetry (sea surface height anomaly, 0.25°, daily), via NOAA CoastWatch ERDDAP; anomalies from the 2017–2024 seasonal cycle at each point.",
-   "description": "Animated map of daily satellite sea level around the La Libertad, Ecuador tide gauge from October 2025 to 8 December 2026, with the sea level at the satellite points nearest the gauge and its Kelvin-wave signal drawn day by day. Over the last 30 days, sea level there was +50 cm compared with normal.",
+   "description": "Animated map of daily satellite sea level around the La Libertad, Ecuador tide gauge from October 2025 to 17 December 2026, with the sea level at the satellite points nearest the gauge and its Kelvin-wave signal drawn day by day. Over the last 30 days, sea level there was +49 cm compared with normal.",
    "animated": true,
    "files": {
     "1 La Libertad.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/coastal_kelvin_signal_1lalibertad.png",
@@ -434,7 +434,7 @@
    "how_to_read": "A marine heatwave day is part of a spell of at least five days when the water is warmer than 90% of past values for that time of year. Each year is compared through the same calendar date.",
    "relation": "El Niño can warm the waters off California, through ocean waves travelling up the coast and changes in the winds. Marine heatwaves affect fisheries, kelp forests and coastal temperatures.",
    "data": "NOAA OISST v2.1 daily sea surface temperature (0.25°), via NOAA CoastWatch ERDDAP, averaged over the Southern California Bight; marine heatwaves after Hobday et al. (2016).",
-   "description": "Marine heatwave days and sea surface temperature anomalies in the Southern California Bight since 1982. By 14 November 2026: 272 heatwave days; same date in 1997: 29, 2015: 204. Recent 30-day mean anomaly +4.3 °C.",
+   "description": "Marine heatwave days and sea surface temperature anomalies in the Southern California Bight since 1982. By 28 November 2026: 285 heatwave days; same date in 1997: 36, 2015: 209. Recent 30-day mean anomaly +5.0 °C.",
    "animated": false,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/socal_marine_heat.png"
@@ -450,7 +450,7 @@
    "how_to_read": "Colours show the category of marine heatwave on each day: the more times the water exceeds its usual range for that time of year, the higher the category. Light grey-blue is ocean with no heatwave. The charts on the right show how much of each coastal box (A and B on the map) was in each category as the year went on.",
    "relation": "El Niño warms the coastal ocean of the Americas through coastal Kelvin waves and weaker winds. Prolonged marine heatwaves stress fisheries, kelp forests and coral, and can bring toxic algal blooms and unusual marine species to Southern California.",
    "data": "NOAA OISST v2.1 daily sea surface temperature (0.25°, used every 1°), via NOAA PSL; marine heatwaves and categories after Hobday et al. (2016, 2018), with a 1991–2020 baseline.",
-   "description": "Animated map of marine heatwave categories from January 2026 to 8 December 2026 over the eastern Pacific from 25°S to 45°N, with charts of the share of two coastal regions in each category. On 8 December 2026: Southern California and northern Baja 71% in a heatwave, at most III Severe and Ecuador and Peru (Niño 1+2) 100% in a heatwave, at most IV Extreme.",
+   "description": "Animated map of marine heatwave categories from January 2026 to 17 December 2026 over the eastern Pacific from 25°S to 45°N, with charts of the share of two coastal regions in each category. On 17 December 2026: Southern California and northern Baja 71% in a heatwave, at most IV Extreme and Ecuador and Peru (Niño 1+2) 100% in a heatwave, at most IV Extreme.",
    "animated": true,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_marine_heatwaves.png",
@@ -467,7 +467,7 @@
    "how_to_read": "Top: the highest water of each day, in feet above the average daily high tide (MHHW). The grey line is the predicted astronomical tide; the red line is what was measured, and dots mark days at or above NOAA's minor flooding level (the white line), when low-lying streets and walkways near the bay can see water. The dashed line adds the past 30 days' extra height to the tide prediction for the coming weeks. It is not a forecast: storms, waves and changes in sea level are left out, and the extra height can fall or rise. Bottom: days at or above that level in each July–June season, coloured by the ENSO phase of the winter; crosses mark seasons with too little data. For flood warnings use the National Weather Service.",
    "relation": "El Niño raises sea level along the California coast by warming the water and changing winds and currents. Higher sea level brings ordinary high tides closer to the levels at which low-lying areas flood.",
    "data": "NOAA CO-OPS (Tides and Currents) San Diego tide gauge 9410170: verified hourly heights since 1950, preliminary 6-minute data for recent weeks, tide predictions and NOAA's minor flooding level; ENSO phase from NOAA CPC RONI (December–February).",
-   "description": "Two charts for the San Diego tide gauge. Top: the highest water level of each day since 1 October 2026 and predicted high tides to 29 January 2027, against NOAA's minor flooding level of 1.86 ft above MHHW; the water has run +1.24 ft above the predicted tide over the past 30 days, and with that extra height 12 of the next 50 days' high tides would reach the flooding level. Bottom: days at or above the flooding level in each July–June season since 1950/1951, coloured by ENSO phase; 31 so far in 2026/2027.",
+   "description": "Two charts for the San Diego tide gauge. Top: the highest water level of each day since 1 October 2026 and predicted high tides to 6 February 2027, against NOAA's minor flooding level of 1.86 ft above MHHW; the water has run +1.17 ft above the predicted tide over the past 30 days, and with that extra height 12 of the next 50 days' high tides would reach the flooding level. Bottom: days at or above the flooding level in each July–June season since 1950/1951, coloured by ENSO phase; 31 so far in 2026/2027.",
    "animated": false,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/socal_high_tides.png"
@@ -483,7 +483,7 @@
    "how_to_read": "Each line adds up the rain since 1 October, day by day; a steep step is a single storm. The red line is this season so far, the coloured lines are the three very strong El Niño winters, the dashed line is the 1991–2020 average, and the grey band holds the middle half of the 1991–2020 seasons. The box gives this season's total and compares it with the average for the same date; early in the season a single storm can make that percentage very large.",
    "relation": "During El Niño winters Southern California often, but not always, gets more rain than normal. Tracking rain since 1 October against past very strong El Niño winters shows how this season is actually going.",
    "data": "NOAA NCEI GHCN-Daily station records, daily precipitation at Los Angeles (Downtown/USC) and San Diego (Lindbergh Field); normal = 1991–2020.",
-   "description": "Two charts of rain accumulated since 1 October at Los Angeles and San Diego, for this season, the 1982/1983, 1997/1998 and 2015/2016 El Niño winters and the 1991–2020 normal. Los Angeles: 7.11 inches from 1 October to 6 December, against a 1991–2020 average of 1.65 inches by that date and 13.96 inches by 31 May; San Diego: 6.41 inches from 1 October to 6 December, against a 1991–2020 average of 1.60 inches by that date and 9.54 inches by 31 May.",
+   "description": "Two charts of rain accumulated since 1 October at Los Angeles and San Diego, for this season, the 1982/1983, 1997/1998 and 2015/2016 El Niño winters and the 1991–2020 normal. Los Angeles: 7.11 inches from 1 October to 11 December, against a 1991–2020 average of 1.98 inches by that date and 13.96 inches by 31 May; San Diego: 6.41 inches from 1 October to 11 December, against a 1991–2020 average of 1.79 inches by that date and 9.54 inches by 31 May.",
    "animated": false,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/socal_rain_so_far.png"
@@ -499,7 +499,7 @@
    "how_to_read": "The lines grow day by day from 1 October to 31 May. The red line is this season and stops at the latest data; the coloured lines are the three very strong El Niño winters, the dashed line is the 1991–2020 average and the grey band holds the middle half of the 1991–2020 seasons. The numbers at the end of each line give the total so far.",
    "relation": "During El Niño winters Southern California often, but not always, gets more rain than normal. Racing this season against past very strong El Niño winters shows how much of their rain came late in the season.",
    "data": "NOAA NCEI GHCN-Daily station records, daily precipitation at Los Angeles (Downtown/USC) and San Diego (Lindbergh Field); normal = 1991–2020.",
-   "description": "Animated charts of rain accumulated since 1 October at Los Angeles and San Diego, drawn day by day to 31 May, for this season, the 1982/1983, 1997/1998 and 2015/2016 El Niño winters and the 1991–2020 normal. Los Angeles: 7.11 inches by 6 December, against a 1991–2020 average of 1.65 inches by that date; 1982/1983 30.4 inches by 31 May, 1997/1998 30.5 inches by 31 May, 2015/2016 6.9 inches by 31 May; San Diego: 6.41 inches by 6 December, against a 1991–2020 average of 1.60 inches by that date; 1982/1983 17.9 inches by 31 May, 1997/1998 16.8 inches by 31 May, 2015/2016 7.9 inches by 31 May.",
+   "description": "Animated charts of rain accumulated since 1 October at Los Angeles and San Diego, drawn day by day to 31 May, for this season, the 1982/1983, 1997/1998 and 2015/2016 El Niño winters and the 1991–2020 normal. Los Angeles: 7.11 inches by 11 December, against a 1991–2020 average of 1.98 inches by that date; 1982/1983 30.4 inches by 31 May, 1997/1998 30.5 inches by 31 May, 2015/2016 6.9 inches by 31 May; San Diego: 6.41 inches by 11 December, against a 1991–2020 average of 1.79 inches by that date; 1982/1983 17.9 inches by 31 May, 1997/1998 16.8 inches by 31 May, 2015/2016 7.9 inches by 31 May.",
    "animated": true,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_rain_race.png",
@@ -512,11 +512,11 @@
    "tab": "Rainfall",
    "page": "https://dylhahn.github.io/SCIL-ENSO/socal-precip/",
    "caption": "NOAA Climate Prediction Center probability of above-, near- or below-normal precipitation for Southern California, with season-by-season values for Los Angeles.",
-   "takeaway": "NOAA's outlook favours a wetter-than-normal winter in Southern California, most strongly from December to March, with the odds easing by spring.",
+   "takeaway": "NOAA's outlook favours a wetter-than-normal rest of the winter in Southern California, most strongly from January to March, with the odds easing through spring.",
    "how_to_read": "The map shows NOAA's chance of a wetter-than-normal season for the three months named above it; darker green means higher odds, and “equal chances” means the outlook does not lean either way. The boxes below give the chance for Los Angeles in each overlapping three-month season. An outlook gives odds, not a guarantee: a 60% chance of a wetter season still leaves a 40% chance that it is not.",
    "relation": "During El Niño the Pacific jet stream tends to shift south in winter, steering more storms toward Southern California; NOAA's seasonal outlook reflects this.",
    "data": "NOAA Climate Prediction Center official 3-month precipitation outlooks (GIS files).",
-   "description": "Map of NOAA's Dec–Feb precipitation outlook for Southern California, issued November 19, 2026. Los Angeles by season: Dec–Feb: 60–70% chance wetter; Jan–Mar: 60–70% chance wetter; Feb–Apr: 50–60% chance wetter; Mar–May: 40–50% chance wetter; Apr–Jun: 33–40% chance wetter.",
+   "description": "Map of NOAA's Jan–Mar precipitation outlook for Southern California, issued December 17, 2026. Los Angeles by season: Jan–Mar: 70–100% chance wetter; Feb–Apr: 60–70% chance wetter; Mar–May: 40–50% chance wetter; Apr–Jun: 33–40% chance wetter; May–Jul: equal chances.",
    "animated": false,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/socal_precip_outlook.png"
@@ -532,7 +532,7 @@
    "how_to_read": "Darker blue means more rain, as a mean over the previous 30 days; the darkest grey is under 1 mm a day. The red box is the Niño 3.4 region, which is normally dry because the water beneath it is cool. Over warm water the air rises and forms rain clouds, so as El Niño warms the central and eastern Pacific the heavy rain follows it east. That shift moves the atmosphere's main source of heat and changes weather far away, including the North Pacific jet stream (next figure). The normal comes from a different, coarser NOAA dataset, so compare its patterns rather than exact values.",
    "relation": "Rain in the tropics releases heat into the atmosphere. When El Niño moves the heavy rain east, it changes the atmosphere's circulation around the world, which is how El Niño affects weather in places such as California.",
    "data": "NOAA CPC CMORPH satellite rain estimates (Climate Data Record for 2015, interim record for 2026, 0.25° daily, averaged to 1°), via NOAA NCEI and NOAA CPC; normal from GPCP v2.3 monthly 1991–2020 mean (2.5°), NOAA PSL.",
-   "description": "Animated maps of 30-day mean rain over the tropical Indian and Pacific Oceans from late March to 9 December 2026, for 2026, for the same dates in 2015 and for the 1991–2020 normal, with a chart of rain in the Niño 3.4 region. In the 30 days to 9 December 2026 the Niño 3.4 region averaged 10.6 mm per day, against 6.0 in 2015 and a normal of 1.3.",
+   "description": "Animated maps of 30-day mean rain over the tropical Indian and Pacific Oceans from late March to 17 December 2026, for 2026, for the same dates in 2015 and for the 1991–2020 normal, with a chart of rain in the Niño 3.4 region. In the 30 days to 17 December 2026 the Niño 3.4 region averaged 11.5 mm per day, against 7.6 in 2015 and a normal of 1.5.",
    "animated": true,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_tropical_rain.png",
@@ -549,7 +549,7 @@
    "how_to_read": "Brighter colours are faster winds about 12 km up, as a mean over the previous 30 days; the bright band is the jet stream, which steers winter storms. Normally the strongest winds sit near Japan and weaken well before reaching California. In strong El Niño winters the extra tropical rain (previous figure) often strengthens the jet and stretches it east, steering more storms toward Southern California. The box in each map gives the speed above Southern California (32–36°N, 120–115°W). This winter's panel holds at the latest data once the animation passes that date.",
    "relation": "The Pacific jet stream steers winter storms. During strong El Niño winters it often strengthens and extends east toward California, which is the main reason Southern California tends to be wetter in those winters.",
    "data": "Wind at 200 hPa: NCEP/NCAR Reanalysis 1 daily means (2.5°) for 1997/1998, 2015/2016 and the 1991–2020 monthly normal, NOAA PSL; NCEP GFS 00 UTC analyses (1°, interpolated to 2.5°) for the current winter, NOAA Open Data Dissemination. Over 1–17 March 2026, when both are available, the two agree to within about 1 m/s on average.",
-   "description": "Animated maps of 30-day mean wind speed about 12 km up over the North Pacific from late October to March, for 2026/2027 (to 9 December 2026), 1997/1998 (strong El Niño), 2015/2016 (strong El Niño) and the 1991–2020 normal. 2026/2027: 31 m/s above Southern California in the 30 days to 9 December; 1997/1998: 39 m/s above Southern California in the 30 days to 9 December; 2015/2016: 29 m/s above Southern California in the 30 days to 9 December; Normal: 24 m/s above Southern California in the 30 days to 9 December.",
+   "description": "Animated maps of 30-day mean wind speed about 12 km up over the North Pacific from late October to March, for 2026/2027 (to 18 December 2026), 1997/1998 (strong El Niño), 2015/2016 (strong El Niño) and the 1991–2020 normal. 2026/2027: 29 m/s above Southern California in the 30 days to 18 December; 1997/1998: 34 m/s above Southern California in the 30 days to 18 December; 2015/2016: 30 m/s above Southern California in the 30 days to 18 December; Normal: 25 m/s above Southern California in the 30 days to 18 December.",
    "animated": true,
    "files": {
     "default.png": "https://dylhahn.github.io/SCIL-ENSO/downloads/anim_jet_stream.png",
