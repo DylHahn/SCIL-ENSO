@@ -59,6 +59,11 @@ jobs:
           key: data-${{ github.run_id }}
           restore-keys: data-
 
+      - name: Starting copies of data this machine cannot download (data_seed/)
+        run: |
+          mkdir -p data && cp -Rn data_seed/winds data/        # -n: never replace a newer copy from the cache
+          ls data/winds | wc -l
+
       - name: GODAS depth files (built from NOAA's public yearly files)
         run: python scripts/build_godas_depth_files.py
 

@@ -11,6 +11,8 @@ window) for at least five consecutive days.
 from __future__ import annotations
 
 import io
+import time
+import urllib.error
 import urllib.request
 
 import numpy as np
@@ -31,8 +33,20 @@ def _fetch_year(year, end=None):
     t1 = end or f"{year}-12-31T12:00:00Z"
     url = ERDDAP.format(t0=f"{year}-01-01T12:00:00Z", t1=t1, la0=BOX["lat"][0], la1=BOX["lat"][1],
                         lo0=BOX["lon"][0], lo1=BOX["lon"][1])
-    with urllib.request.urlopen(url, timeout=300) as r:
-        df = pd.read_csv(io.BytesIO(r.read()), skiprows=[1])          # 2nd row holds units
+    for attempt in range(1, 6):                    # the ERDDAP server is sometimes busy (503) or slow
+        try:
+            with urllib.request.urlopen(url, timeout=300) as r:
+                df = pd.read_csv(io.BytesIO(r.read()), skiprows=[1])  # 2nd row holds units
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code < 500 or attempt == 5:         # 4xx: e.g. days past the last one published; caller handles it
+                raise
+            print(f"  ERDDAP error {exc.code}; retrying in {30 * attempt} s", flush=True)
+        except OSError as exc:
+            if attempt == 5:
+                raise
+            print(f"  ERDDAP did not respond ({exc}); retrying in {30 * attempt} s", flush=True)
+        time.sleep(30 * attempt)
     df["time"] = pd.to_datetime(df["time"]).dt.tz_localize(None).dt.normalize()
     w = np.cos(np.deg2rad(df["latitude"]))
     df = df.dropna(subset=["sst"])
