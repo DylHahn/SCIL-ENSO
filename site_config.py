@@ -585,8 +585,8 @@ FIGURE_NOTES = {
             "of the winter; crosses mark seasons with too little data. For flood warnings use the National Weather "
             "Service."),
     "socal_precip_outlook.py": dict(
-        takeaway="NOAA's outlook favours a wetter-than-normal winter in Southern California, most strongly from "
-                 "December to March, with the odds easing by spring.",
+        takeaway="NOAA's outlook favours a wetter-than-normal rest of the winter in Southern California, most "
+                 "strongly from January to March, with the odds easing through spring.",
         how="The map shows NOAA's chance of a wetter-than-normal season for the three months named above it; darker "
             "green means higher odds, and “equal chances” means the outlook does not lean either way. The boxes below "
             "give the chance for Los Angeles in each overlapping three-month season. An outlook gives odds, not a "

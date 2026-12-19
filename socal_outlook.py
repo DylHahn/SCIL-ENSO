@@ -61,7 +61,9 @@ def fetch(var, refresh):
     if refresh or not z.exists():
         OUTLOOK_DIR.mkdir(parents=True, exist_ok=True)
         print(f"Downloading {URL.format(var=var)} ... (~50 MB)")
-        urllib.request.urlretrieve(URL.format(var=var), z)
+        tmp = z.with_suffix(".part")                # never leave a partial file under the real name
+        urllib.request.urlretrieve(URL.format(var=var), tmp)
+        tmp.replace(z)
     out = OUTLOOK_DIR / var
     if refresh or not out.exists():
         if out.exists():                    # remove the previous issue, or its files would mix with the new one
@@ -97,11 +99,11 @@ def odds_at(polys, lon, lat):
     return c, p
 
 
-def shade(var, cat, prob):
+def shade(var, cat, prob, text=False):
     if cat not in ("Above", "Below"):
         return None
     i = max(k for k, b in enumerate(BANDS) if prob >= b)
-    return SHADES[(var, cat)][i]
+    return SHADES[(var, cat)][min(i, 2) if text else i]     # the darkest map shades are unreadable as text
 
 
 def phrase(var, cat, prob):
@@ -134,8 +136,11 @@ def main():
 
     fig = plt.figure(figsize=(13, 10.4))
     for k, var in enumerate(variables):
-        lead = next(l for l, v in data[var].items() if v[0] == args.season)
+        # the requested season (Dec-Feb) while it is still ahead in this winter's outlook; once NOAA's outlook
+        # starts later (from the December release), the first season, never the same season a year ahead
+        lead = next((l for l, v in data[var].items() if v[0] == args.season and l <= 3), min(data[var]))
         code, _, valid, polys = data[var][lead]
+        map_code = code
         rect = [0.03 + k * 0.49, 0.33, 0.46, 0.46] if len(variables) > 1 else [0.12, 0.33, 0.76, 0.46]
         ax = fig.add_axes(rect, projection=ccrs.LambertConformal(
             central_longitude=-119, central_latitude=34.5))
@@ -196,7 +201,7 @@ def main():
             if lead not in data[var]:
                 continue
             cat, prob = odds_at(data[var][lead][3], *CITIES["Los Angeles"])
-            col = shade(var, cat, prob) or COLORS["text_2"]
+            col = shade(var, cat, prob, text=True) or COLORS["text_2"]
             y0 = 0.47 - j * 0.27
             sax.text(x + 0.015, y0, "Rain" if var == "prcp" else "Temperature", fontsize=10,
                      color=COLORS["text_2"], va="center")
@@ -214,12 +219,12 @@ def main():
     if args.only:
         word = "precipitation" if args.only == "prcp" else "temperature"
         save(fig, args.out,
-             alt=f"Map of NOAA's {SEASON_NAMES.get(args.season, args.season)} {word} outlook for Southern "
+             alt=f"Map of NOAA's {SEASON_NAMES.get(map_code, map_code)} {word} outlook for Southern "
                  f"California, issued {issued:%B %-d, %Y}. Los Angeles by season: " + "; ".join(
                      f"{SEASON_NAMES.get(c, c)}: {phrase(args.only, ca, p)}" for c, ca, p in la[args.only]) + ".")
         return
     save(fig, args.out,
-         alt=f"Maps of NOAA's {SEASON_NAMES.get(args.season, args.season)} rain and temperature outlook for "
+         alt=f"Maps of NOAA's {SEASON_NAMES.get(map_code, map_code)} rain and temperature outlook for "
              f"Southern California, issued {issued:%B %-d, %Y}. Los Angeles by season: " + "; ".join(
                  f"{SEASON_NAMES.get(c, c)}: rain {phrase('prcp', ca, p)}, temperature {phrase('temp', ct, pt)}"
                  for (c, ca, p), (_, ct, pt) in zip(la["prcp"], la["temp"])) + ".")
